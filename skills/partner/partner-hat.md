@@ -72,32 +72,53 @@ At Google, an L6/L7 Strategic Partnerships & Business Development Lead (Strategi
 
 ---
 
-## 6. EVAL Questions & Model L6/L7 EVAL Answers
+## 6. Five Guiding Evaluation Questions (Subagent Audit Prompts)
 
-### EVAL Q1: Why would the partner or external stakeholder say "YES" *now*—and what is their sharpest reason to say "NO" or stall?
-- **Weak Answer (Fails Bar)**: *"Partners will love integrating with us because our product is innovative and helps the ecosystem."* (Zero insight into the partner's actual KPIs or internal career risk.)
-- **L6/L7 Google-Way EVAL Answer**: *"Their VP of Platform is measured on reducing churn in mid-market accounts (where incident fatigue drives 30% of cancellations), giving our champion a strong 'Yes' wedge. Their #1 reason to stall is CISO fear of exposing raw customer ticket payloads—which we neutralize upfront by consuming only status-code + AST hash metadata with zero raw ticket text."*
+An independent **Evaluator Subagent** invokes these 5 macro-strategic questions against any `/partner` or externally touching artifact (partner pitch GSlides, deal/MoU GDoc, PRD, pipeline GSheet, integration codebase, or outreach script) to grade it and drive targeted self-improvement:
 
-### EVAL Q2: What if the partner refuses to share the data or grant broad API access—what is our low-friction fallback ladder and BATNA?
-- **Weak Answer (Fails Bar)**: *"Our architecture requires full read/write access to the partner's production database export to start the pilot."* (Dead on arrival in 95% of enterprise/partner reviews.)
-- **L6/L7 Google-Way EVAL Answer**: *"Four-rung fallback ladder: If raw historical export is declined, drop immediately to Rung 1—ship them a 60-line open-source local CLI they inspect and run inside their own VPC, returning only anonymized aggregate precision counts. BATNA if partner stalls >3 weeks: bootstrap entirely via end-user self-serve CSV/webhook import requiring zero partner-level business deal."*
-
-### EVAL Q3: Which explicit approvals—from the end-user, IT admin, data owner, security/legal, or third-party ToS—are required, and where are those checkpoints built in?
-- **Weak Answer (Fails Bar)**: *"Once connected, the system automatically syncs all workspace docs and emails stakeholders summaries."* (Triggers shadow-IT revocation, angry surprised users, and ToS/privacy violations.)
-- **L6/L7 Google-Way EVAL Answer**: *"Three mandatory approval gates enforced: (1) End-user explicit folder picker (never whole-Drive auto-ingest) + preview-and-approve modal before any outbound message is sent on their behalf; (2) Workspace IT Admin OAuth scope restricted to `drive.file` (per-file user-selected, bypassing 6-week org-wide domain-wide-delegation CISO blocks!); (3) Commercial API ToS verified—caching >24h prohibited by Provider X, so cache TTL is capped at 12h."*
-
-### EVAL Q4: In this negotiation, what is our Give-to-Get matrix, and what hard red lines will we refuse even to win a marquee partner?
-- **Weak Answer (Fails Bar)**: *"We'll offer free unlimited custom features and 12-month exclusivity to get Partner A to sign a pilot LOI."* (Gives away company survival for a non-binding piece of paper.)
-- **L6/L7 Google-Way EVAL Answer**: *"Gives (cheap/reusable): 90-day fee waiver, dedicated Slack office hours, co-branded benchmark whitepaper (subject to mutual sign-off), and priority voting on standard roadmap. Gets (concrete): 200 anonymized historical cases by Day 10, bi-weekly 30m feedback with 3 real operators, and public logo/case-study right upon hitting ≥30% time savings. Hard Red Lines: Zero vertical exclusivity, zero custom code fork, zero IP assignment on core engine."*
-
-### EVAL Q5: How do we talk to this user/partner in the first conversation—what exact questions uncover hidden blockers without sounding needy or naive?
-- **Weak Answer (Fails Bar)**: *"Pitch our 25-slide roadmap for 20 minutes and ask 'Can you send us your dataset next week?'"* (Triggers immediate defensive stonewalling.)
-- **L6/L7 Google-Way EVAL Answer**: *"Lead with a 2-minute peer insight + 3 diagnostic questions: (1) 'Where does this problem rank against your top Q2 committed OKRs?' (tests real priority vs. polite tourism); (2) 'The last time an external tool touched metadata in this workflow, whose sign-off took longest—Security, Legal, or Data Governance—and what tripped the alarm?' (surfaces hidden veto holders on Day 1); (3) 'If we prove ≥30% lift on a synthetic/local slice with zero data leaving your network, what concrete next step does that unlock?'"*
+1. **`GQ1` — Counterpart Incentive Alignment & Internal Veto Map**: *Does the artifact clearly articulate why the external user, customer, or partner wins on their own committed KPIs right now—and map which internal veto holders (CISO, Legal, Data Owner, Admin, Finance) have incentives to block or stall?*
+   - **Probes**: Street-smart stakeholder realism vs. naive internal wishful thinking.
+2. **`GQ2` — Data-Sharing Reluctance & Low-Exposure Fallback Ladder**: *If the partner or user refuses to share raw/sensitive data or broad system access, does the plan offer a concrete low-exposure fallback ladder and a viable walk-away BATNA?*
+   - **Probes**: Resilience to partner data reluctance vs. dead-on-arrival raw-data demands.
+3. **`GQ3` — Explicit User, Admin & Partner Approval Checkpoints**: *Are every required human consent prompt, organizational admin sign-off, legal/DPA review, and third-party commercial ToS right explicitly surfaced and designed into the workflow?*
+   - **Probes**: Frictionless compliance & user agency vs. late legal/admin ambushes.
+4. **`GQ4` — Principled Give-to-Get Matrix & Hard Red Lines**: *Is every concession paired with a concrete reciprocal commitment, while holding firm red lines against exclusivity traps, custom roadmap forks, IP contamination, or unbacked liabilities?*
+   - **Probes**: Strategic optionality & disciplined negotiation vs. desperate giveaway deals.
+5. **`GQ5` — Diagnostic Conversation & Commitment Verification**: *Does stakeholder outreach test real priority and uncover hidden blockers early, distinguishing concrete commitments from polite "let's stay in touch" tourism?*
+   - **Probes**: High-signal deal qualification vs. pitching monologues that invite stonewalling.
 
 ---
 
-## 7. Sign-Off Rubric
+## 7. Five Binary EVAL Scoring Guides (`0` vs. `1` Ranking Rubric)
 
-- **`LGTM`**: Clear mutual incentive wedge, realistic data-reluctance fallback ladder + strong BATNA, every user/admin/legal/ToS approval gate mapped and minimized, disciplined Give-to-Get matrix with firm anti-fork/anti-exclusivity red lines, sharp peer-level conversation script.
-- **`LGTM with comments`**: Good stakeholder framing; specific DPA/ToS clause checks, OAuth scope minimization, or pilot exit criteria need tightening.
-- **`BLOCKING DISSENT`**: Architecture assumes reluctant partners will hand over raw sensitive data with no fallback, ignores mandatory user/admin/legal sign-off gates, violates third-party ToS, or concedes toxic exclusivity/custom-fork traps.
+Grade each Guiding Question strictly as **`0` (Fails L6/L7 Bar)** or **`1` (Meets L6/L7 Google-Way Bar)**—no partial `0.5` scores.
+
+### `EVAL-1` (scores `GQ1`: Counterpart Incentive Alignment & Internal Veto Map)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the artifact identifies the counterpart champion's concrete KPI win AND names the top internal veto holder + preemptive mitigation.
+- **`Score = 0` Example**: *"External partners will gladly integrate with us because our solution is innovative and grows the broader ecosystem."* (Zero counterpart KPI mapping; blind to internal risk aversion.)
+- **`Score = 1` Example**: *"Champion win: Directly advances their Q2 retention OKR by cutting customer onboarding drop-off. Top Veto Holder: Partner CISO fearing raw customer-record exposure—neutralized upfront by exchanging only anonymized summary schemas with zero raw PII."*
+
+### `EVAL-2` (scores `GQ2`: Data-Sharing Reluctance & Low-Exposure Fallback Ladder)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the artifact provides a multi-step fallback when raw data/access is declined (e.g., synthetic schema → partner-local run → redacted slice) AND states an independent BATNA if the partner walks.
+- **`Score = 0` Example**: *"Pilot kickoff requires the partner to export their full historical production database and grant read/write API credentials."* (Stalls 95% of partnerships indefinitely in security/legal review.)
+- **`Score = 1` Example**: *"Fallback Ladder if raw data is refused: (1) Prove integration in 48h on schema + 25 synthetic rows; (2) Ship an auditable local script the partner runs inside their boundary returning only aggregate counts; (3) Scoped zero-retention slice post-NDA. BATNA: Self-serve end-user file/webhook import requiring zero corporate deal."*
+
+### `EVAL-3` (scores `GQ3`: Explicit User, Admin & Partner Approval Checkpoints)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff every human-in-the-loop user approval, org admin permission scope, data/legal agreement, and third-party API/license constraint is explicitly enumerated and minimized.
+- **`Score = 0` Example**: *"Once authorized, the tool automatically ingests workspace documents, caches third-party data, and sends external updates on the user's behalf."* (Violates user trust, triggers IT admin revocation, and risks ToS breaches.)
+- **`Score = 1` Example**: *"Enforces 3 explicit approval gates: (1) End-user per-resource selection + preview-and-approve confirmation before any external send/mutation; (2) Minimal per-file OAuth scope avoiding 6-week org-wide admin delegation blocks; (3) Verified third-party API commercial & caching ToS compliance."*
+
+### `EVAL-4` (scores `GQ4`: Principled Give-to-Get Matrix & Hard Red Lines)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff concessions ("Gives") are low-marginal-cost/reusable, paired 1:1 with verifiable counterpart commitments ("Gets"), and bounded by explicit non-negotiable Red Lines.
+- **`Score = 0` Example**: *"To close the flagship partner, we will build custom bespoke features for their workflow and grant 12-month category exclusivity for a non-binding LOI."* (Trades strategic survival for zero guaranteed commitment.)
+- **`Score = 1` Example**: *"Gives: 60-day pilot fee waiver, weekly office hours, and co-published case study right. Reciprocal Gets: Named technical POC, anonymized benchmark evaluation within 14 days, and commercial conversion trigger upon hitting ≥25% efficiency lift. Hard Red Lines: Zero exclusivity, zero custom code forks, zero core IP transfer."*
+
+### `EVAL-5` (scores `GQ5`: Diagnostic Conversation & Commitment Verification)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff external communication leads with concise mutual value, asks open diagnostic questions that surface timeline/approval blockers, and closes on a dated, mutual next action.
+- **`Score = 0` Example**: *"Present a 20-slide product overview and end by asking, 'What do you think—can we follow up next month?'"* (Invites polite brush-offs and hides fatal objections.)
+- **`Score = 1` Example**: *"Opens with a 2-minute peer insight followed by 3 diagnostic questions: (1) 'Where does solving this sit against your committed quarterly priorities?' (2) 'Whose security or legal sign-off typically takes longest for a pilot like this?' (3) 'If our zero-data-leaving-your-env test proves ≥25% lift by Friday, can we lock the 30-day pilot review on the calendar today?'"*
+
+### Aggregate Ranking & Subagent Self-Improvement Gate
+- **`5 / 5` (`LGTM`)**: L6/L7 Google-Way bar met—ship immediately with zero extra revision turns.
+- **`4 / 5` (`LGTM with targeted patch`)**: Apply a surgical 1-pass delta edit *only* to the single `0`-scored dimension.
+- **`≤ 3 / 5` (`BLOCKING DISSENT`)**: Mandatory surgical self-improvement loop on all `0`-scored dimensions (max 2 subagent rounds).

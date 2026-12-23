@@ -58,32 +58,53 @@ Even for non-server deliverables (CLI tools, batch pipelines, AI workflows, stat
 
 ---
 
-## 6. EVAL Questions & Model L6/L7 EVAL Answers
+## 6. Five Guiding Evaluation Questions (Subagent Audit Prompts)
 
-### EVAL Q1: What are the exact user-facing SLIs and SLOs, and why is that specific target (not higher, not lower) right for this product tier?
-- **Weak Answer (Fails Bar)**: *"We target 99.999% uptime and fast response times across all endpoints."* (Five nines costs massive multi-region complexity and is physically impossible if sitting on a 99.9% upstream dependency.)
-- **L6/L7 Google-Way EVAL Answer**: *"Tier-2 interactive service SLOs over rolling 28d: (1) Availability: 99.9% of valid `POST /analyze` requests return non-5xx (`43.2m` monthly error budget—matches upstream IdP/LLM 99.95% ceiling); (2) Latency: 95% < 800ms, 99% < 2,000ms; (3) Async pipeline freshness: 99.5% of webhook jobs processed < 60s. Multi-region active-active is explicitly deferred until enterprise Tier-1 SLA demand justifies 3x infra cost."*
+An independent **Evaluator Subagent** invokes these 5 macro-strategic questions against any `/sre` or operational/production artifact (codebase, Design Doc, PRR GDoc, capacity/SLO GSheet, readiness GSlides deck, or batch/automation workflow) to grade it and drive targeted self-improvement:
 
-### EVAL Q2: Walk through every external dependency failing or slowing 10x—what prevents retry storms and cascading collapse?
-- **Weak Answer (Fails Bar)**: *"If the downstream API fails, our client retries 5 times automatically."* (5 retries across 3 layers = $5^3 = 125\times$ retry amplification storm!)
-- **L6/L7 Google-Way EVAL Answer**: *"Retries occur at **at most one layer** with per-try deadline (1.2s), overall request budget (3.0s), full-jitter backoff, and a global process **retry budget capped at 10% of total outbound RPS**. Soft dependencies (avatar enrichment, AI summary) fail open to cached/empty degraded fields; hard dependency (Postgres primary) sheds excess load via bounded connection pool + `503 Retry-After` before memory exhaustion."*
-
-### EVAL Q3: How is a bad binary, config, or prompt/model change detected and rolled back in < 2 minutes?
-- **Weak Answer (Fails Bar)**: *"Engineers watch logs after deploy and revert the git commit and re-run the 25-minute CI pipeline if bugs are reported."* (25+ minute MTTR while users burn through the entire monthly error budget.)
-- **L6/L7 Google-Way EVAL Answer**: *"Config, prompt weights, and feature flags decouple from binary builds and propagate in <15s. Binary deploys roll out `1% canary (15m automated SLI check) → 10% → 100%`. If canary 5xx burn rate exceeds 14.4x for 5m, rollout auto-halts and shifts traffic back to the pinned N-1 immutable container image in <45 seconds. All DB changes are N-1 compatible."*
-
-### EVAL Q4: What happens when a single "noisy neighbor" user or runaway batch sends 50x normal traffic?
-- **Weak Answer (Fails Bar)**: *"Cloud auto-scaling will spin up more instances to handle the spike."* (Auto-scaling takes minutes, exhausts DB connections/upstream API quotas first, and explodes cloud bills.)
-- **L6/L7 Google-Way EVAL Answer**: *"Token-bucket rate limiting enforced per `tenant_id` at the edge (burst 60 req/s, sustained 15 req/s) + fair-share weighted work queues in async workers so one tenant backfilling 100k items never starves interactive requests from other tenants. Hard daily spend/token circuit breaker caps runaway cost."*
-
-### EVAL Q5: Are alerts symptom-based (error-budget burn) with actionable runbooks, and have recovery paths actually been tested?
-- **Weak Answer (Fails Bar)**: *"We alert on CPU > 75%, memory > 80%, and any error log line."* (Alert fatigue guarantees real outages get ignored.)
-- **L6/L7 Google-Way EVAL Answer**: *"Paging alerts fire strictly on multi-window SLO error-budget burn rate (2% budget burned in 1h = Page; 5% in 6h = Ticket). Every page links to a verified runbook section (`Diagnose → Mitigate/Flag-Flip → Escalate`), and backup restore + kill-switch drill was executed in staging on [date] in 95 seconds."*
+1. **`GQ1` — Right-Sized User SLIs, SLOs & Error Budgets**: *Are reliability, latency, and freshness targets measured from the user's actual experience and right-sized to upstream dependency ceilings and business cost?*
+   - **Probes**: Pragmatic Error-Budget engineering vs. meaningless "100% uptime" slogans.
+2. **`GQ2` — Cascading-Failure & Retry-Storm Containment**: *When upstream or downstream dependencies slow down 10x or fail, do bounded deadlines, retry budgets, circuit breakers, and soft-dependency fallbacks prevent systemic collapse?*
+   - **Probes**: Graceful degradation under partial failure vs. retry-amplified total outages.
+3. **`GQ3` — Progressive Delivery & Sub-2-Minute Rollback**: *Are releases staged via progressive canary verification, and can bad code, config, model, or data changes be reversed non-destructively in minutes?*
+   - **Probes**: Low-MTTR operational safety vs. high-stakes "big-bang" deployments.
+4. **`GQ4` — Blast-Radius, Quota & Noisy-Neighbor Isolation**: *Do per-tenant quotas, rate limits, and resource partitions prevent a single runaway user, batch job, or poison input from starving everyone else or exhausting budget?*
+   - **Probes**: Multi-tenant & cost containment vs. shared-fate exhaustion.
+5. **`GQ5` — Symptom-Based Observability & Tested Recovery**: *Do alerts page strictly on user-impact Error Budget burn rates linked to actionable runbooks, and have recovery/restore switches been empirically verified?*
+   - **Probes**: High-signal incident response vs. alert fatigue and untested backup assumptions.
 
 ---
 
-## 7. Sign-Off Rubric
+## 7. Five Binary EVAL Scoring Guides (`0` vs. `1` Ranking Rubric)
 
-- **`LGTM`**: Right-sized user SLIs/SLOs, zero retry-storm amplification, graceful soft-dependency degradation, per-tenant blast-radius limits, <2-minute N-1 rollback verified, clean burn-rate observability.
-- **`LGTM with comments`**: Solid resilience fundamentals; minor timeout tuning, quota alarms, or graceful-shutdown drain details to finalize before 100% GA.
-- **`BLOCKING DISSENT`**: Unbounded timeouts/retries/queues, irreversible destructive migration with no rollback, noisy-neighbor vulnerability, or zero user-level SLI visibility.
+Grade each Guiding Question strictly as **`0` (Fails L6/L7 Bar)** or **`1` (Meets L6/L7 Google-Way Bar)**—no partial `0.5` scores.
+
+### `EVAL-1` (scores `GQ1`: Right-Sized User SLIs, SLOs & Error Budgets)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the artifact defines concrete user-centric SLIs (good events / valid requests), explicit numeric SLO targets (availability + tail latency/freshness), and an Error Budget policy aligned with upstream limits.
+- **`Score = 0` Example**: *"The system will be highly available (99.999% uptime) with fast response times across all services."* (Physically impossible over 99.9% dependencies and lacks any measurable SLI definition.)
+- **`Score = 1` Example**: *"28-day rolling SLOs: 99.9% non-error completion (`43.2m/mo` error budget, respecting upstream 99.95% ceiling) and P95 latency <600ms / P99 <1,500ms; exhausting error budget pauses non-P0 feature rollouts until stability restores."*
+
+### `EVAL-2` (scores `GQ2`: Cascading-Failure & Retry-Storm Containment)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff external calls enforce finite deadlines, single-layer jittered retries with a global retry cap, and explicit hard-vs-soft dependency degradation.
+- **`Score = 0` Example**: *"Every service wrapper automatically retries failed requests 5 times to ensure reliability."* (Multi-layer retries multiply load $5^N\times$ and crush recovering dependencies.)
+- **`Score = 1` Example**: *"Propagates end-to-end request deadlines; limits retries to 1 layer with full jitter and a 10% process-wide retry budget; soft enrichment dependencies fail open to cached/minimal output while hard storage sheds excess load cleanly via `503 Retry-After`."*
+
+### `EVAL-3` (scores `GQ3`: Progressive Delivery & Sub-2-Minute Rollback)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff config/flags decouple from code builds, rollouts progress through automated canary gates, and N-1 schema/artifact compatibility permits rollback in $< 2$ minutes.
+- **`Score = 0` Example**: *"Deployments go live to 100% of traffic after CI passes; if issues appear, engineers revert the commit and rebuild."* (Exposes 100% of users simultaneously with a 20–40 minute recovery lag.)
+- **`Score = 1` Example**: *"Feature flags/configs toggle in <15s; binary releases progress `1% canary → 10% → 100%` gated on automated SLI burn checks, with N-1 backward-compatible schemas allowing instant traffic shift back to the prior immutable build in <60s."*
+
+### `EVAL-4` (scores `GQ4`: Blast-Radius, Quota & Noisy-Neighbor Isolation)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff per-actor/tenant rate limits, fair-share queueing, and hard spend/resource circuit breakers prevent localized spikes from causing global starvation or runaway bills.
+- **`Score = 0` Example**: *"All incoming requests enter a single shared FIFO queue backed by cloud auto-scaling."* (One user uploading a 100k-item batch stalls interactive requests for every other user and spikes cloud spend.)
+- **`Score = 1` Example**: *"Enforces per-tenant token-bucket rate limits at ingress, isolates bulk background work from interactive queues via fair-share scheduling, and trips a hard daily compute/API spend circuit breaker before budget overrun."*
+
+### `EVAL-5` (scores `GQ5`: Symptom-Based Observability & Tested Recovery)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff structured correlation telemetry exists, paging alerts tie directly to user-SLI burn rates + mitigation runbooks, and rollback/restore procedures have a verification step.
+- **`Score = 0` Example**: *"Pages on-call whenever CPU >75% or any error log appears; daily database snapshots are enabled."* (Causes severe alert fatigue and relies on unverified restores.)
+- **`Score = 1` Example**: *"Emits structured trace-correlated logs; pages strictly on multi-window Error Budget burn rates linked to `Diagnose → Flag-Flip/Rollback` runbooks; staging rollback & snapshot-restore drills are verified as an explicit launch gate."*
+
+### Aggregate Ranking & Subagent Self-Improvement Gate
+- **`5 / 5` (`LGTM`)**: L6/L7 Google-Way bar met—ship immediately with zero extra revision turns.
+- **`4 / 5` (`LGTM with targeted patch`)**: Apply a surgical 1-pass delta edit *only* to the single `0`-scored dimension.
+- **`≤ 3 / 5` (`BLOCKING DISSENT`)**: Mandatory surgical self-improvement loop on all `0`-scored dimensions (max 2 subagent rounds).

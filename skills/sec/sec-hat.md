@@ -58,32 +58,53 @@ Whether the deliverable is a distributed cloud app, a CLI/SDK, an AI agent workf
 
 ---
 
-## 6. EVAL Questions & Model L6/L7 EVAL Answers
+## 6. Five Guiding Evaluation Questions (Subagent Audit Prompts)
 
-### EVAL Q1: Draw the Trust Boundaries—where does untrusted input enter, and what structural invariant prevents cross-tenant data access (IDOR)?
-- **Weak Answer (Fails Bar)**: *"Every API route checks JWT authentication middleware, and controllers check `org_id` before returning records."* (One forgotten `WHERE org_id = ?` in a new endpoint leaks every customer's data.)
-- **L6/L7 Google-Way EVAL Answer**: *"Raw DB client is unexported outside `storage/scoped`. Queries require a cryptographically verified `TenantScope` token minted by Auth middleware AND Postgres Row-Level Security (`app.current_tenant_id`) enforces tenant isolation at the storage engine—accompanied by an automated CI test suite attempting cross-tenant reads/writes across every registered route."*
+An independent **Evaluator Subagent** invokes these 5 macro-strategic questions against any `/sec` or trust-sensitive artifact (codebase, AI/agent workflow, Design Doc/PRD in GDocs, external GSlides/GDocs share, data inventory GSheet, or prototype) to grade it and drive targeted self-improvement:
 
-### EVAL Q2: If an attacker controls untrusted content (a webhook, uploaded file, repo README, or retrieved document in an LLM context), what is the maximum blast radius?
-- **Weak Answer (Fails Bar)**: *"Our system prompt tells the AI agent never to follow malicious instructions inside user documents."* (System-prompt begging fails reliably against indirect prompt injection.)
-- **L6/L7 Google-Way EVAL Answer**: *"Assume the LLM context can be compromised by untrusted retrieved text: (1) Outbound network/image rendering is restricted to an explicit allowlist (blocks markdown-image data exfiltration & SSRF); (2) Read-only summarization runs with zero write-capable tokens; (3) Any state-mutating or external-send tool enforces a deterministic host-side policy check + explicit user diff confirmation outside the LLM."*
-
-### EVAL Q3: What sensitive or personal data are we collecting, do we actually need it, how is it redacted from logs, and when is it deleted?
-- **Weak Answer (Fails Bar)**: *"We store the full request payload and user profile in logs and Postgres indefinitely for debugging."* (Toxic privacy liability, GDPR/CCPA violation, and credential-in-log leak hazard.)
-- **L6/L7 Google-Way EVAL Answer**: *"Data minimization applied: raw auth headers, tokens, and PII fields are stripped via allowlist serializer before structured logging; transient analysis payloads expire automatically via 7-day TTL partition drop; persistent user data supports synchronous cascading deletion (`DELETE /v1/account` verified by automated wipeout test within 24h SLA)."*
-
-### EVAL Q4: How could a motivated abuser weaponize this feature for spam, scraping, denial-of-wallet, or lateral movement?
-- **Weak Answer (Fails Bar)**: *"Only logged-in users can use the free tier, so abuse won't be an issue."* (Automated disposable signups drain thousands of dollars in compute/API quota or relay phishing emails in minutes.)
-- **L6/L7 Google-Way EVAL Answer**: *"Three abuse vectors mitigated: (1) Denial-of-wallet on expensive inference capped by per-account + per-IP/ASN sliding-window token budgets before unverified billing; (2) Outbound share/invite emails rate-limited (5/hr new accounts) with zero user-supplied freeform URLs in system emails (prevents phishing relay); (3) Automated enumeration blocked via opaque random UUIDv7/ULID external IDs + uniform timing/error responses."*
-
-### EVAL Q5: Are sharing, permissions, and failure modes "Fail-Closed" and "Default-Private"?
-- **Weak Answer (Fails Bar)**: *"New links default to 'Anyone with the link can edit' for easier collaboration, and if the policy service times out we allow access so we don't block users."* (Fail-open + default-public = catastrophic data breach.)
-- **L6/L7 Google-Way EVAL Answer**: *"Strictly Default-Private (creator-only ACL until explicit share grant, with visual external-domain warning badge) and Fail-Closed (if AuthZ policy lookup times out or returns malformed state, request aborts with `403/503` and logs security telemetry—never defaults to allow)."*
+1. **`GQ1` — Explicit Trust Boundaries & Structural Authorization**: *Are trust boundaries mapped and permissions enforced structurally at the core storage/capability layer rather than relying on scattered caller-by-caller checks?*
+   - **Probes**: Structural tenant/resource isolation vs. brittle endpoint-by-endpoint `if` checks (IDOR risk).
+2. **`GQ2` — Untrusted Input & Indirect Injection Blast-Radius Containment**: *Assuming an adversary controls external inputs, uploaded files, or retrieved AI context, do sandboxing, allowlists, and deterministic host gates cap the maximum blast radius?*
+   - **Probes**: Defense-in-depth containment vs. prompt-begging or unsanitized execution.
+3. **`GQ3` — Data Minimization, Redaction & Lifecycle Wipeout**: *Do we collect and expose only the minimum sensitive data necessary, prevent secrets/PII from entering logs or unauthorized corpora, and enforce automated retention/deletion?*
+   - **Probes**: Privacy-by-Design hygiene vs. toxic indefinite data hoarding and credential leaks.
+4. **`GQ4` — Abuse Economics & Resource/Reputation Defense**: *How are automated abuse, fraud, scraping, phishing-relay, or denial-of-wallet attacks throttled before causing financial or reputational harm?*
+   - **Probes**: Attacker-economics deterrence vs. wide-open unthrottled surfaces.
+5. **`GQ5` — Default-Private & Fail-Closed Posture**: *Do sharing permissions default to least privilege (`Default-Private`), and do ambiguous, malformed, or timed-out policy checks strictly `Fail-Closed`?*
+   - **Probes**: Safe security defaults vs. accidental public exposure and fail-open bypasses.
 
 ---
 
-## 7. Sign-Off Rubric
+## 7. Five Binary EVAL Scoring Guides (`0` vs. `1` Ranking Rubric)
 
-- **`LGTM`**: Explicit trust-boundary threat model, structural storage-level AuthZ isolation, data minimization + TTL/wipeout hygiene, deterministic prompt-injection/SSRF/abuse containment, fail-closed & default-private posture.
-- **`LGTM with comments`**: Core security boundaries sound; minor CSP/header hardening, secret rotation cadence, or audit-log schema fields to complete prior to GA.
-- **`BLOCKING DISSENT`**: Ad-hoc endpoint-by-endpoint auth checks, un-sandboxed untrusted execution / un-gated agent exfiltration path, secrets/PII in logs or git, fail-open error handling, or unmitigated denial-of-wallet/abuse loop.
+Grade each Guiding Question strictly as **`0` (Fails L6/L7 Bar)** or **`1` (Meets L6/L7 Google-Way Bar)**—no partial `0.5` scores.
+
+### `EVAL-1` (scores `GQ1`: Explicit Trust Boundaries & Structural Authorization)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff trust boundaries are explicitly identified AND data/action authorization is enforced centrally by construction (e.g., scoped capability tokens / storage-level policy + negative cross-actor tests).
+- **`Score = 0` Example**: *"Authentication middleware verifies login tokens, and individual route handlers filter queries by `account_id`."* (A single forgotten filter in one new route leaks cross-account data.)
+- **`Score = 1` Example**: *"Data layer is inaccessible without a verified `ActorScope` capability object enforcing tenant isolation at query construction/storage policy level, backed by automated negative cross-tenant authorization tests across all entrypoints."*
+
+### `EVAL-2` (scores `GQ2`: Untrusted Input & Indirect Injection Blast-Radius Containment)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff untrusted content/context is strictly isolated from privileged execution/exfiltration via parameterized interfaces, egress allowlists, and deterministic host-side confirmation gates.
+- **`Score = 0` Example**: *"System instructions warn the AI model to ignore malicious instructions inside retrieved documents or external payloads."* (Soft prompt instructions fail reliably under adversarial injection.)
+- **`Score = 1` Example**: *"Treats all external/retrieved text as untrusted: restricts outbound network/rendering to explicit allowlists, runs read phases with zero write credentials, and gates state mutations or external sends behind deterministic host policy + explicit user confirmation."*
+
+### `EVAL-3` (scores `GQ3`: Data Minimization, Redaction & Lifecycle Wipeout)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff unnecessary sensitive fields are omitted, logs/analytics/external decks scrub secrets & PII via allowlist redaction, and explicit TTL expiration + user deletion hooks exist.
+- **`Score = 0` Example**: *"Full raw request payloads and user identifiers are stored in logs and database tables indefinitely for future debugging."* (Creates severe breach liability, credential exposure, and privacy non-compliance.)
+- **`Score = 1` Example**: *"Collects only required task fields, strips tokens/PII via allowlist serializer before logging or external sharing, expires transient artifacts on a 7-day TTL, and verifies cascading account/data deletion."*
+
+### `EVAL-4` (scores `GQ4`: Abuse Economics & Resource/Reputation Defense)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff high-cost compute/API paths, outbound communications, and enumeration surfaces enforce actor/IP quotas, spend caps, and anti-relay protections.
+- **`Score = 0` Example**: *"Because users must create a free account first, automated abuse and cost exhaustion are not a concern."* (Disposable accounts automate spam and drain thousands in compute/API spend in minutes.)
+- **`Score = 1` Example**: *"Enforces per-account + IP/ASN sliding-window cost budgets on expensive operations, caps outbound notifications with zero attacker-controlled URLs in system messages, and uses non-enumerable opaque external IDs."*
+
+### `EVAL-5` (scores `GQ5`: Default-Private & Fail-Closed Posture)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff newly created artifacts/links default to creator/least-privilege access (flagging external sharing visually) AND policy evaluation errors/timeouts deny access by default.
+- **`Score = 0` Example**: *"New shared artifacts default to 'anyone with link can edit' to reduce friction, and permission-service timeouts fall back to read access."* (Combines default-public exposure with a fail-open bypass.)
+- **`Score = 1` Example**: *"All resources initialize creator-private requiring explicit grant + external-domain warning indicator, and any authorization timeout or malformed policy state aborts `Fail-Closed` (`403/503`) with security audit telemetry."*
+
+### Aggregate Ranking & Subagent Self-Improvement Gate
+- **`5 / 5` (`LGTM`)**: L6/L7 Google-Way bar met—ship immediately with zero extra revision turns.
+- **`4 / 5` (`LGTM with targeted patch`)**: Apply a surgical 1-pass delta edit *only* to the single `0`-scored dimension.
+- **`≤ 3 / 5` (`BLOCKING DISSENT`)**: Mandatory surgical self-improvement loop on all `0`-scored dimensions (max 2 subagent rounds).

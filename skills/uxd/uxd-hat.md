@@ -58,32 +58,53 @@ Whereas a junior designer focuses only on the "happy-path screen", an L6/L7 UXD 
 
 ---
 
-## 6. EVAL Questions & Model L6/L7 EVAL Answers
+## 6. Five Guiding Evaluation Questions (Subagent Audit Prompts)
 
-### EVAL Q1: How many steps and cognitive decisions stand between entry and the user's first "aha" value moment—and what can be defaulted or deferred?
-- **Weak Answer (Fails Bar)**: *"The user signs up, configures their workspace settings, invites teammates, sets permissions, connects 3 integrations, and lands on the dashboard."* (5 high-friction setup gates before seeing zero value.)
-- **L6/L7 Google-Way EVAL Answer**: *"Cut steps-to-value from 6 gates to 1 action: land directly on an interactive sandbox pre-loaded with a realistic sample (or 1-click paste/URL import). Defer workspace naming, teammate invites, and RBAC rules via progressive disclosure *after* the first result renders in <15 seconds."*
+An independent **Evaluator Subagent** invokes these 5 macro-strategic questions against any `/uxd` or interactive/visual artifact (UI/web app, CLI/SDK surface, GDoc CUJ spec, GSlides layout, storyboard, or interactive prototype) to grade it and drive targeted self-improvement:
 
-### EVAL Q2: Does the Information Architecture reflect the user's task hierarchy, or is it leaking our backend database tables?
-- **Weak Answer (Fails Bar)**: *"Top nav has 8 tabs matching our entities: Pipelines, Connectors, Schemas, Runs, Logs, Rules, Webhooks, Settings."* (Classic database-schema UI forcing users to mentally join 4 tabs to answer 1 question.)
-- **L6/L7 Google-Way EVAL Answer**: *"Organize around the user's 2 primary workflows: `Triage (Active Issues)` and `Flows (End-to-End Health)`. Inline the relevant logs, schema diff, and last run status directly inside the Flow inspector drawer—eliminating 4 cross-tab context switches while keeping advanced raw webhook config nested under Flow settings."*
-
-### EVAL Q3: Are all non-happy-path states (Empty, Loading/Perceived Latency, Overflow Scale, Partial Error, Undo) explicitly designed?
-- **Weak Answer (Fails Bar)**: *"Here is the main dashboard mockup with 4 clean cards and a spinner while loading."* (Breaks in production the moment data is empty, huge, slow, or partially failed.)
-- **L6/L7 Google-Way EVAL Answer**: *"State Matrix specified: (1) Empty state shows 1-click starter template + import dropzone; (2) Latency >150ms renders layout-stable skeleton + streaming progress stage; (3) Scale state handles 5,000+ rows via virtualized list + instant filter chips and middle-truncation on 120-char IDs; (4) Partial failure preserves user input locally and offers inline retry + non-destructive 10s Undo toast."*
-
-### EVAL Q4: How does the interface calibrate trust, provenance, and user control when showing automated or AI-generated outputs?
-- **Weak Answer (Fails Bar)**: *"The AI generates the answer and auto-applies the update with a sparkle icon."* (Opaque magic destroys trust on the first mistake.)
-- **L6/L7 Google-Way EVAL Answer**: *"Pair automation with scannable provenance and safe agency: highlight exact diff lines before mutation, link inline source citations `[1]` on hover, distinguish high-confidence auto-drafts from low-confidence 'Needs Review' callouts visually, and guarantee 1-shortcut revert (`Cmd+Z` / Revert button)."*
-
-### EVAL Q5: Does the visual hierarchy, typography, and accessibility pass an L6/L7 craft & WCAG AA+ bar?
-- **Weak Answer (Fails Bar)**: *"We used cool gradients, light-gray body text, and hover-only action icons."* (Low contrast, undiscoverable touch/keyboard affordances, visual noise.)
-- **L6/L7 Google-Way EVAL Answer**: *"Strict 3-tier typographic hierarchy, ≥4.5:1 text contrast (≥3:1 UI controls), primary CTA unambiguous (max 1 filled primary button per viewport), full keyboard focus ring & logical tab/arrow-key traversal, `prefers-reduced-motion` respected, and zero hover-only critical actions."*
+1. **`GQ1` — Time-to-First-Value & Friction Subtraction**: *How many steps and cognitive decisions stand between initial entry and the core value moment, and have setup walls been replaced by smart defaults and progressive disclosure?*
+   - **Probes**: Radical simplicity vs. bureaucratic multi-step onboarding walls.
+2. **`GQ2` — Task-Centered Information Architecture**: *Is navigation and layout structured around the user's end-to-end tasks (Critical User Journeys) rather than mirroring internal modules or storage schemas?*
+   - **Probes**: Cohesive user flow vs. "database-table tab soup."
+3. **`GQ3` — Complete Non-Happy-Path State Matrix**: *Are zero/empty, loading/perceived-latency, extreme-volume scale, partial-failure, and recovery states explicitly designed alongside the ideal populated state?*
+   - **Probes**: Production interaction completeness vs. fragile happy-path-only mockups.
+4. **`GQ4` — User Agency, Provenance & Effortless Reversibility**: *Wherever the artifact automates, recommends, or mutates state, does the user get clear provenance visibility, safe preview/diff inspection, and 1-step undo?*
+   - **Probes**: Calibrated human control vs. opaque, irreversible "black-box magic."
+5. **`GQ5` — Scannable Hierarchy & Universal Accessibility**: *Does every surface enforce unambiguous visual/structural hierarchy (one primary focus per view) and inclusive accessibility (contrast, keyboard/focus flow, responsive legibility)?*
+   - **Probes**: Google interaction craft bar vs. visual clutter and exclusionary affordances.
 
 ---
 
-## 7. Sign-Off Rubric
+## 7. Five Binary EVAL Scoring Guides (`0` vs. `1` Ranking Rubric)
 
-- **`LGTM`**: Effortless CUJ with minimal time-to-value, clean task-centered IA, complete state matrix (empty/loading/scale/error/undo), high visual & accessibility craft, tangible prototype/diagram.
-- **`LGTM with comments`**: Core flow strong; specific microcopy, keyboard shortcuts, responsive breakpoints, or edge-state transitions need refinement.
-- **`BLOCKING DISSENT`**: Backend-schema UI dumped on user, multi-step onboarding wall before value, missing empty/error/undo states, opaque un-revertable automation, or broken visual hierarchy/accessibility.
+Grade each Guiding Question strictly as **`0` (Fails L6/L7 Bar)** or **`1` (Meets L6/L7 Google-Way Bar)**—no partial `0.5` scores.
+
+### `EVAL-1` (scores `GQ1`: Time-to-First-Value & Friction Subtraction)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the user reaches an authentic value preview or core outcome in $\le 2$ low-friction steps using sensible defaults, deferring secondary configuration until after value is experienced.
+- **`Score = 0` Example**: *"New users complete a 5-step wizard (profile, org settings, team invites, permissions, integration keys) before landing on an empty home screen."* (High cognitive tax before zero demonstrated value.)
+- **`Score = 1` Example**: *"Entry drops directly into an active workspace with a 1-click realistic sample or paste/import box delivering a live result in <15 seconds; workspace naming, sharing, and advanced settings appear progressively only when saving or collaborating."*
+
+### `EVAL-2` (scores `GQ2`: Task-Centered Information Architecture)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff primary navigation and grouping align directly with top user goals without forcing cross-view context switching to complete a single decision.
+- **`Score = 0` Example**: *"Top-level navigation exposes 8 separate sections matching internal system objects (`Sources`, `Schemas`, `Jobs`, `Logs`, `Rules`, `Alerts`, `Audit`, `Settings`)."* (Forces users to mentally join 4 screens to resolve 1 issue.)
+- **`Score = 1` Example**: *"Top-level structure centers on the 2 core user jobs (`Active Triage` and `Workflow Health`), embedding relevant history, diff context, and actions inline within one contextual inspector."*
+
+### `EVAL-3` (scores `GQ3`: Complete Non-Happy-Path State Matrix)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff all 5 operational states (*Empty/Zero*, *Loading/Streaming*, *Ideal Populated*, *High-Scale Overflow*, and *Partial Error/Offline Recovery*) are explicitly handled.
+- **`Score = 0` Example**: *"Displays 4 clean summary cards with short English titles and a generic centered spinner during loading."* (Collapses on empty accounts, 10,000-row datasets, long strings, or network hiccups.)
+- **`Score = 1` Example**: *"Specifies actionable starter Empty State, layout-stable skeleton/streaming states (>150ms), virtualized/paginated overflow with graceful long-label truncation, and non-destructive inline error retry that preserves unsaved user input."*
+
+### `EVAL-4` (scores `GQ4`: User Agency, Provenance & Effortless Reversibility)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff automated or high-impact actions expose *why/where* outputs came from, preview changes before irreversible commits, and provide 1-action undo/revert.
+- **`Score = 0` Example**: *"Clicking 'Optimize' automatically rewrites the records in place and shows a 'Done!' toast."* (Zero preview, zero provenance, zero recovery when automation misfires.)
+- **`Score = 1` Example**: *"Renders a side-by-side highlighted diff linked to source evidence `[1]`, separates high-confidence changes from 'Needs Review' items, requires explicit confirmation for external/destructive mutations, and provides a 1-click Revert / Undo history."*
+
+### `EVAL-5` (scores `GQ5`: Scannable Hierarchy & Universal Accessibility)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff every view/slide has a clear 3-tier visual hierarchy, at most one primary CTA per focal region, WCAG AA+ contrast ($\ge 4.5:1$ text), and full keyboard/screen-reader operability.
+- **`Score = 0` Example**: *"Uses low-contrast muted text over gradients, three competing solid primary buttons in the header, and hover-only action icons."* (Fails legibility, touch/keyboard access, and decision clarity.)
+- **`Score = 1` Example**: *"Enforces crisp typographic scale, ≥4.5:1 contrast, a single unmistakable primary action paired with subdued secondary controls, visible keyboard focus order, ARIA labels, and zero hover-only critical affordances."*
+
+### Aggregate Ranking & Subagent Self-Improvement Gate
+- **`5 / 5` (`LGTM`)**: L6/L7 Google-Way bar met—ship immediately with zero extra revision turns.
+- **`4 / 5` (`LGTM with targeted patch`)**: Apply a surgical 1-pass delta edit *only* to the single `0`-scored dimension.
+- **`≤ 3 / 5` (`BLOCKING DISSENT`)**: Mandatory surgical self-improvement loop on all `0`-scored dimensions (max 2 subagent rounds).

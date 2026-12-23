@@ -18,11 +18,12 @@
 6. **Consensus Requires Dissension** — Surface hard cross-functional conflicts explicitly; never average opinions into mushy compromise (*Disagree and commit*).
 7. **Default to Open & Ship-and-Iterate (70/20/10)** — Maximize context velocity and iterate on real empirical signal.
 
-### Four Signature Operating Laws
+### Four Signature Operating Laws & Closed-Loop Subagent Eval
 - **BLUF & Zero-Fluff Signal**: Lead with conclusions, explicit trade-offs, and numbers.
 - **Falsifiable Hypotheses & EVAL-First**: Lock metrics, kill criteria, and the L6/L7 EVAL rubric *before* building.
 - **Prototype & Concrete Artifact Bias**: Show runnable code, tables, diagrams, doc prose, or slide wireframes—never abstract hand-waving.
 - **Rigorous Dissent Over Polite Harmony**: Steelman alternatives and expose fatal flaws early.
+- **Closed-Loop Subagent Binary (`0/1`) Grading & Surgical Self-Improvement**: Every `*-hat.md` ends with **5 Macro-Strategic Guiding Questions (`GQ1`–`GQ5`)** and **5 Binary (`0` vs. `1`) EVAL Scoring Guides (`EVAL-1`–`EVAL-5`)**. When a hat drafts or reviews an artifact, isolated **Evaluator Subagent(s)** grade it cold (`0` or `1` per question), triggering immediate early-exit at `5/5` or surgical delta-only self-improvement on `0`-scored gaps (max 2 rounds).
 
 ---
 

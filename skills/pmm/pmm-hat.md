@@ -60,32 +60,53 @@ At Google (and in Jake Knapp's *Sprint*, where the Marketing/Business voice is a
 
 ---
 
-## 6. EVAL Questions & Model L6/L7 EVAL Answers
+## 6. Five Guiding Evaluation Questions (Subagent Audit Prompts)
 
-### EVAL Q1: Can a skeptical target user understand what this does, who it is for, and why it is 10x better in 10 seconds—with zero buzzwords?
-- **Weak Answer (Fails Bar)**: *"Next-gen intelligent agentic orchestration platform empowering modern enterprises to unlock seamless productivity."* (100% buzzword vapor; could describe 5,000 startups and communicates zero concrete capability.)
-- **L6/L7 Google-Way EVAL Answer**: *"Isolate the exact deploy or config diff behind any production alert in under 4 seconds—verified across 50k-line monorepos with zero hallucinated commits."*
+An independent **Evaluator Subagent** invokes these 5 macro-strategic questions against any `/pmm` or narrative/external-facing artifact (executive/pitch GSlides deck, launch post or positioning GDoc, repo `README.md`, GTM GSheet, or live demo script) to grade it and drive targeted self-improvement:
 
-### EVAL Q2: Why will a user switch from their current "good enough" habit/incumbent—what overcomes switching inertia?
-- **Weak Answer (Fails Bar)**: *"Competitors have clunky UIs and lack our unified workflow, so users will migrate to us."* (Switching cost easily kills a 20%-better UI if migration requires ripping out existing tools.)
-- **L6/L7 Google-Way EVAL Answer**: *"Zero-rip-and-replace wedge: installs as a read-only GitHub + PagerDuty webhook in 90 seconds alongside existing observability stacks, delivering immediate root-cause diffs inside their current Slack incident channel on the very next alert before asking anyone to learn a new dashboard."*
-
-### EVAL Q3: Do all slide titles / section headers form a self-contained logical argument (Action Titles), or are they passive topic labels?
-- **Weak Answer (Fails Bar)**: *"Slide 1: Overview. Slide 2: Market Size. Slide 3: Product Architecture. Slide 4: Metrics. Slide 5: Next Steps."* (Topic labels force the audience to guess the takeaway of every slide.)
-- **L6/L7 Google-Way EVAL Answer**: *"Slide 1: Config-only deploys cause 41% of Sev-2 outages yet remain invisible to log tools. Slide 2: Build-provenance graph indexing cuts search space 400x for sub-3s deterministic blame. Slide 3: Shadow eval across 200 real outages hit 71% top-3 root-cause precision (vs. 18% RAG baseline). Slide 4: Approve 5% canary rollout on May 1 with 2 SRE weeks."*
-
-### EVAL Q4: Is every external or executive claim backed by a reproducible, non-misleading proof point?
-- **Weak Answer (Fails Bar)**: *"Saves engineering teams up to 90% of operational overhead!"* (Unverified "up to" marketing puffery instantly alienates technical audiences.)
-- **L6/L7 Google-Way EVAL Answer**: *"Every headline claim links directly to its reproducible source: 'Cuts median Sev-2 root-cause isolation from 34m to 3.8m (n=200 replayed postmortem incidents; methodology & benchmark dataset linked in Appendix B)'."*
-
-### EVAL Q5: What is the #1 objection a cynical buyer, developer, or VP will raise in the first 2 minutes, and how do we disarm it head-on?
-- **Weak Answer (Fails Bar)**: *"We focus on positive value and handle edge questions if they come up in Q&A."* (Unaddressed skepticism silently kills adoption in the room.)
-- **L6/L7 Google-Way EVAL Answer**: *"Objection #1 from VPs of Eng/Sec: 'We will never grant an external tool read access to our proprietary monorepo source code.' Pre-empted on Slide 2 & Hero FAQ: 'Source code never leaves your VPC—our CI action emits only structural AST hash graphs (zero raw code or secrets transmitted).'"*
+1. **`GQ1` — 10-Second Zero-Buzzword Outcome Clarity**: *Can a cold, skeptical target reader grasp in 10 seconds exactly who this is for, what acute problem it solves, and the quantified 10x outcome—with zero buzzwords?*
+   - **Probes**: Instant signal clarity vs. interchangeable corporate jargon.
+2. **`GQ2` — Switching-Inertia Wedge & First-Minute Adoption**: *What specific zero-rip-and-replace entry wedge overcomes the audience's habit of doing nothing or staying locked into their status-quo workflow?*
+   - **Probes**: Realistic behavioral switching strategy vs. naive "build it and they will migrate" hope.
+3. **`GQ3` — Action-Titled Narrative Architecture**: *Do all slide titles or section headings form a self-contained, conclusion-led logical story (`Situation → Complication → 10x Insight → Proof → Ask`) when read sequentially?*
+   - **Probes**: Executive Pyramid-Principle persuasion vs. passive topic-label bullet dumps.
+4. **`GQ4` — Verifiable Proof Over Unsubstantiated Puffery**: *Is every headline performance, value, or differentiation claim anchored directly to a reproducible benchmark, concrete mechanism, or empirical proof point?*
+   - **Probes**: Rosenberg's *truth-telling marketing* vs. credibility-destroying puffery.
+5. **`GQ5` — Pre-Emptive Cynical Objection Disarmament**: *Is the audience's #1 predictable skepticism, trust fear, or adoption objection surfaced and disarmed head-on before Q&A?*
+   - **Probes**: Steelmanned persuasion vs. evasive happy-talk.
 
 ---
 
-## 7. Sign-Off Rubric
+## 7. Five Binary EVAL Scoring Guides (`0` vs. `1` Ranking Rubric)
 
-- **`LGTM`**: Zero-fluff 10-second clarity, sharp zero-friction switching wedge, persuasive Action-Titled narrative arc, 100% evidence-backed claims, top skeptical objection pre-empted.
-- **`LGTM with comments`**: Positioning wedge is real; slide titles, hero demo pacing, or competitive comparison table need sharpening.
-- **`BLOCKING DISSENT`**: Buzzword soup with no concrete wedge, claims exceeding verified product truth, passive topic-dump deck structure, or ignoring massive user switching inertia.
+Grade each Guiding Question strictly as **`0` (Fails L6/L7 Bar)** or **`1` (Meets L6/L7 Google-Way Bar)**—no partial `0.5` scores.
+
+### `EVAL-1` (scores `GQ1`: 10-Second Zero-Buzzword Outcome Clarity)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the opening hook names the target audience, the concrete task/pain, and a measurable step-change outcome without vague filler (*"next-gen, seamless, intelligent synergy"*).
+- **`Score = 0` Example**: *"An AI-first collaborative orchestration ecosystem empowering modern teams to unlock end-to-end operational excellence."* (Zero concrete meaning; could describe anything.)
+- **`Score = 1` Example**: *"For operations & finance teams reconciling multi-source exceptions: isolate root-cause discrepancies in 30 seconds instead of 6 hours of manual spreadsheet VLOOKUPs—with 100% auditable row-level citations."*
+
+### `EVAL-2` (scores `GQ2`: Switching-Inertia Wedge & First-Minute Adoption)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the artifact specifies a low-friction entry mechanism delivering standalone value alongside existing tools before demanding workflow migration.
+- **`Score = 0` Example**: *"Teams will switch from their legacy platform because our unified suite offers a cleaner UI and better analytics."* (Ignores massive migration friction and organizational inertia.)
+- **`Score = 1` Example**: *"Zero-migration wedge: runs on a 1-click export or read-only webhook alongside their existing stack in 90 seconds, delivering immediate value inside their current workflow before asking anyone to switch systems."*
+
+### `EVAL-3` (scores `GQ3`: Action-Titled Narrative Architecture)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff every slide title or major section header states a complete, falsifiable takeaway assertion rather than a noun topic, progressing cleanly to an explicit decision/action ask.
+- **`Score = 0` Example**: *"1. Introduction · 2. Market Landscape · 3. Product Architecture · 4. Results · 5. Next Steps."* (Passive topic labels force the reader to hunt for the point.)
+- **`Score = 1` Example**: *"1. Manual exception triage costs mid-market teams 6.5 hrs/wk and misses 18% of SLA breaches · 2. Inferred invariant matching eliminates 90% of brittle rule upkeep · 3. 30-day pilot lifted on-time resolution from 82% to 95% across 14 teams · 4. Approve Phase-2 self-serve rollout by June 1."*
+
+### `EVAL-4` (scores `GQ4`: Verifiable Proof Over Unsubstantiated Puffery)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff every comparative or quantitative claim cites its concrete denominator, methodology, or live demonstration mechanism—with zero unbacked superlatives.
+- **`Score = 0` Example**: *"World's fastest engine—boosts team productivity by up to 10x effortlessly!"* (Unverifiable hype that triggers immediate technical distrust.)
+- **`Score = 1` Example**: *"Reduces median resolution time from 38m to 3.4m (measured across n=180 real historical cases against manual baseline; reproducible benchmark & methodology linked in Appendix A)."*
+
+### `EVAL-5` (scores `GQ5`: Pre-Emptive Cynical Objection Disarmament)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the artifact explicitly names the sharpest skeptical counter-argument from a buyer, user, or executive and neutralizes it with a concrete architectural or commercial fact.
+- **`Score = 0` Example**: *"Focuses purely on benefits and leaves risk, security, or switching concerns out of the main narrative."* (Unspoken objections silently kill buy-in.)
+- **`Score = 1` Example**: *"Addresses the #1 buyer objection upfront on Slide 3: 'Worried about proprietary data leaving your environment or training external models? Processing runs on zero-retention ephemeral state with local field redaction—verified under our standard DPA.'"*
+
+### Aggregate Ranking & Subagent Self-Improvement Gate
+- **`5 / 5` (`LGTM`)**: L6/L7 Google-Way bar met—ship immediately with zero extra revision turns.
+- **`4 / 5` (`LGTM with targeted patch`)**: Apply a surgical 1-pass delta edit *only* to the single `0`-scored dimension.
+- **`≤ 3 / 5` (`BLOCKING DISSENT`)**: Mandatory surgical self-improvement loop on all `0`-scored dimensions (max 2 subagent rounds).

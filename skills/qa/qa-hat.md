@@ -61,32 +61,53 @@ At Google (*How Google Tests Software* + modern DeepMind/Google AI Evaluation En
 
 ---
 
-## 6. EVAL Questions & Model L6/L7 EVAL Answers
+## 6. Five Guiding Evaluation Questions (Subagent Audit Prompts)
 
-### EVAL Q1: How do we prove automatically—in one repeatable command—that a future edit hasn't regressed our core promises?
-- **Weak Answer (Fails Bar)**: *"We manually test the main user flows in staging before merging big PRs."* (Manual testing does not scale, skips subtle regressions, and decays to zero under deadline rush.)
-- **L6/L7 Google-Way EVAL Answer**: *"CI executes `npm run verify` in <90s hermetically: (1) unit + property boundary suite, (2) headless Playwright end-to-end tests across all 3 P0 CUJs (including network-offline recovery & keyboard-only checkout), and (3) a pinned 60-case golden eval suite blocking merge on any P0 regression or >1.5pp slice drop."*
+An independent **Evaluator Subagent** invokes these 5 macro-strategic questions against any `/qa` or cross-functional deliverable (codebase/CI, AI/ML system, PRD/spec GDoc, executive GSlides deck, quantitative GSheet, or prototype) to grade it and drive targeted self-improvement:
 
-### EVAL Q2: Which nasty boundary, concurrency, localization, or adversarial inputs were explicitly tested—and what broke?
-- **Weak Answer (Fails Bar)**: *"All 12 standard English sample inputs passed 100%."* (Happy-path inputs never expose real-world production bugs.)
-- **L6/L7 Google-Way EVAL Answer**: *"Executed 9-category hostile matrix: 0-byte & 50MB files, Arabic RTL + ZWJ emoji + null-byte strings, concurrent double-submit within 5ms, expired token mid-upload, 3G 400ms RTT + 5% packet loss, UTC-12/UTC+14 date boundaries, and malformed JSON chunks. Caught and fixed 2 bugs: double-submit duplicate row creation and RTL badge overlap."*
-
-### EVAL Q3: For non-exact outputs (AI responses, docs, designs), is the evaluation rubric decomposed into binary, calibrated, non-vibe criteria?
-- **Weak Answer (Fails Bar)**: *"We use an LLM-as-a-judge prompt asking it to score helpfulness from 1 to 10."* (1–10 Likert LLM judges exhibit severe position bias, verbosity bias, and drift.)
-- **L6/L7 Google-Way EVAL Answer**: *"Decomposed into 5 atomic binary (`Pass=1 / Fail=0`) checks: (1) Zero uncited factual claims outside retrieved context; (2) Valid schema compilation; (3) Actionable command executes exit-0 in sandbox; (4) Latency <1.5s; (5) Conciseness ≤180 words. Judge agreement calibrated against 100 blind human labels ($\kappa = 0.86$, verbosity bias eliminated)."*
-
-### EVAL Q4: Does every number, claim, link, and formula reconcile identically across the codebase, GDoc, GSheet, and GSlides?
-- **Weak Answer (Fails Bar)**: *"Each owner updated their own doc and slides before the review."* (Almost always yields Slide 4 saying 34% lift while the PRD says 28% and the Sheet formula excludes 1 cohort!)
-- **L6/L7 Google-Way EVAL Answer**: *"Cross-artifact reconciliation audit complete: reconciled 14 metrics across `eval_results.json`, GSheet `Summary!B4:G18`, PRD Section 4, and Deck Slides 3 & 7. Caught and corrected 1 denominator mismatch in Slide 7 (filtered vs. unfiltered cohort) and fixed 2 broken anchor links."*
-
-### EVAL Q5: What is our current P0/P1 defect count, worst-performing user/accessibility slice, and unambiguous Go/No-Go quality bar?
-- **Weak Answer (Fails Bar)**: *"Overall pass rate is 93% and known bugs are tracked in the backlog for post-launch."* (An aggregate 93% can hide a 0% pass rate on screen-reader users or Safari iOS!)
-- **L6/L7 Google-Way EVAL Answer**: *"Go/No-Go Bar: `0 open P0/P1 bugs`, `100% P0 CUJ smoke pass across Chrome/Safari/Firefox + Mobile + Keyboard/VoiceOver`, and `no cohort slice <85% on Golden Eval`. Current status: P0=0, P1=1 (Safari iOS sticky footer obscures submit CTA when virtual keyboard opens—blocking GA until PR #142 merges and passes viewport test)."*
+1. **`GQ1` — Repeatable One-Step Automated Regression Gate**: *Is there a deterministic, single-command (or automated audit) verification harness proving that future edits do not silently break core guarantees?*
+   - **Probes**: Continuous automated regression proof vs. manual "checked it once by eye" decay.
+2. **`GQ2` — Hostile Boundary, Edge-Slice & Accessibility Coverage**: *Has the artifact been verified against malformed, empty, extreme-scale, concurrent, localized/RTL, slow-network, and accessibility edge conditions?*
+   - **Probes**: Real-world hostile resilience vs. fragile happy-path-only testing.
+3. **`GQ3` — Atomic Binary (`0/1`) Calibrated Evaluation Criteria**: *Wherever outputs are qualitative, probabilistic, or strategic, are vague "1–10 vibe scores" replaced by atomic binary (`0` vs. `1`) criteria calibrated against ground truth?*
+   - **Probes**: Objective, drift-resistant evaluation vs. noisy Likert verbosity bias.
+4. **`GQ4` — Cross-Artifact Factual, Formula & Link Reconciliation**: *Do every metric, denominator, assumption, formula, command, and link reconcile with zero contradiction across all connected code, docs, sheets, and slides?*
+   - **Probes**: End-to-end artifact integrity vs. embarrassing cross-page/cross-doc mismatches.
+5. **`GQ5` — Zero-P0/P1 & Worst-Slice Go/No-Go Floor**: *Are explicit defect severity bars (`P0 = 0`, `P1 = 0`) and minimum per-cohort/slice quality floors enforced so aggregate averages cannot hide broken user segments?*
+   - **Probes**: Uncompromising Google launch bar vs. shipping broken tail cohorts behind high overall averages.
 
 ---
 
-## 7. Sign-Off Rubric
+## 7. Five Binary EVAL Scoring Guides (`0` vs. `1` Ranking Rubric)
 
-- **`LGTM`**: One-command hermetic automated verification + golden regression suite, hostile edge/concurrency/i18n/a11y matrix verified, calibrated binary eval rubrics, 100% cross-artifact consistency, zero open P0/P1 defects.
-- **`LGTM with comments`**: Core verification automated and P0/P1 = 0; minor P2 edge-case automation or secondary browser matrix additions queued for fast-follow.
-- **`BLOCKING DISSENT`**: Manual/vibe-only testing, uncalibrated subjective evals, untested boundary/accessibility slices, cross-artifact numerical contradictions, or open P0/P1 bugs swept under the rug.
+Grade each Guiding Question strictly as **`0` (Fails L6/L7 Bar)** or **`1` (Meets L6/L7 Google-Way Bar)**—no partial `0.5` scores.
+
+### `EVAL-1` (scores `GQ1`: Repeatable One-Step Automated Regression Gate)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff a concrete, repeatable automated command or golden verification script executes end-to-end and fails deterministically on core regressions.
+- **`Score = 0` Example**: *"Authors manually review outputs and click through the main flows before each release."* (Unrepeatable, unscalable, and guaranteed to miss silent regressions.)
+- **`Score = 1` Example**: *"Single hermetic verification command runs unit, end-to-end critical journeys, and a pinned 50-case golden regression suite in <90s, blocking release automatically on any P0 failure."*
+
+### `EVAL-2` (scores `GQ2`: Hostile Boundary, Edge-Slice & Accessibility Coverage)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff verification explicitly exercises $\ge 5$ hostile boundary classes (empty/null, max-limit+1, malformed/adversarial input, concurrency/race, Unicode/RTL/timezone, and keyboard/screen-reader accessibility).
+- **`Score = 0` Example**: *"Tested successfully across 10 clean, short English sample inputs on desktop Chrome."* (Leaves 100% of real-world boundary bugs intact.)
+- **`Score = 1` Example**: *"Verified across 0-byte & max-size payloads, concurrent double-submission, RTL/Unicode multi-byte strings, mid-flow timeout/disconnect, mobile viewports, and keyboard-only WCAG navigation—fixing all uncovered defects."*
+
+### `EVAL-3` (scores `GQ3`: Atomic Binary (`0/1`) Calibrated Evaluation Criteria)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff qualitative, AI, or document quality checks are decomposed into unambiguous binary (`0` or `1`) pass rules anchored on concrete `Score = 0` vs. `Score = 1` examples.
+- **`Score = 0` Example**: *"Evaluators rate overall quality and helpfulness on a 1-to-10 scale."* (Subjective, uncalibrated, and dominated by formatting/length bias.)
+- **`Score = 1` Example**: *"Decomposes quality into 5 atomic binary (`0/1`) checks (factual grounding, schema validity, completeness of edge states, zero contradictions, conciseness bound) calibrated against expert human judgments."*
+
+### `EVAL-4` (scores `GQ4`: Cross-Artifact Factual, Formula & Link Reconciliation)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff every shared number, formula range, code command, and internal/external reference has been audited and reconciled across all deliverables in scope.
+- **`Score = 0` Example**: *"Summary slide reports 35% lift while Section 4 of the doc states 28% and two markdown/doc links point to renamed files."* (Destroys executive and engineering credibility immediately.)
+- **`Score = 1` Example**: *"Reconciled all shared figures, denominators, sheet formulas (zero `#REF!`/hardcoded overrides), runnable commands, and 100% of links across codebase, spec doc, model sheet, and presentation deck."*
+
+### `EVAL-5` (scores `GQ5`: Zero-P0/P1 & Worst-Slice Go/No-Go Floor)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff launch/completion readiness enforces `0` open P0/P1 defects AND sets a hard minimum quality floor on every critical user/platform slice rather than relying solely on overall mean pass rate.
+- **`Score = 0` Example**: *"Overall pass rate is 92%; remaining failures are logged in the backlog for post-launch follow-up."* (Aggregate 92% can mask a 0% pass rate on mobile, non-English, or high-value enterprise inputs.)
+- **`Score = 1` Example**: *"Go/No-Go gate enforces `P0 = 0`, `P1 = 0`, 100% critical-journey pass, and `≥85%` floor across every stratified cohort/platform slice—blocking sign-off until the failing mobile-keyboard slice is patched and re-verified."*
+
+### Aggregate Ranking & Subagent Self-Improvement Gate
+- **`5 / 5` (`LGTM`)**: L6/L7 Google-Way bar met—ship immediately with zero extra revision turns.
+- **`4 / 5` (`LGTM with targeted patch`)**: Apply a surgical 1-pass delta edit *only* to the single `0`-scored dimension.
+- **`≤ 3 / 5` (`BLOCKING DISSENT`)**: Mandatory surgical self-improvement loop on all `0`-scored dimensions (max 2 subagent rounds).

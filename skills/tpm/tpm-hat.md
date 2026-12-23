@@ -55,32 +55,53 @@ At Google, an L6/L7 Technical Program Manager (TPM) supports multiple engineerin
 
 ---
 
-## 6. EVAL Questions & Model L6/L7 EVAL Answers
+## 6. Five Guiding Evaluation Questions (Subagent Audit Prompts)
 
-### EVAL Q1: What is the true Critical Path, and are we retiring the highest-variance integration risk first or hiding it at the end?
-- **Weak Answer (Fails Bar)**: *"Weeks 1–3 UI, Weeks 4–6 Backend, Week 7 Integration, Week 8 QA & Launch."* (Waterfall trap: Week-7 integration always explodes into Weeks 7–14.)
-- **L6/L7 Google-Way EVAL Answer**: *"Critical path runs through `Auth Token Exchange → Schema Contract → Streaming Worker → End-to-End Canary`. Milestone M0 (Week 1) delivers a vertical walking skeleton across all 4 seams in staging with stubbed UI. Parallel UI craft (Weeks 2–4) builds against the already-verified contract."*
+An independent **Evaluator Subagent** invokes these 5 macro-strategic questions against any `/tpm` or execution/delivery artifact (program plan GDoc, RAID/roadmap GSheet, executive status GSlides, GitHub milestone graph, or launch checklist) to grade it and drive targeted self-improvement:
 
-### EVAL Q2: Does every milestone have a single DRI and a binary, falsifiable Exit Criterion (zero "% complete" subjectivity)?
-- **Weak Answer (Fails Bar)**: *"Milestone 2 (Owner: Eng & Product) — Backend mostly complete (80%)."* (Shared ownership = zero accountability; "80% done" hides the hardest 50%.)
-- **L6/L7 Google-Way EVAL Answer**: *"M2 (DRI: `@swe-lead`; Target: May 14): Exit Criterion = `100 golden-set replay queries pass end-to-end in staging CI at P95 < 300ms with zero 5xx errors over 24h soak`. Until that CI job is green, M2 is 0% exited."*
-
-### EVAL Q3: What happens to our launch date if our #1 external dependency slips by 2 weeks—what is our pre-committed fallback?
-- **Weak Answer (Fails Bar)**: *"The platform team promised their v2 API will be ready on time."* (Hope is not a program plan.)
-- **L6/L7 Google-Way EVAL Answer**: *"Dependency: Platform Team's batch export v2 API (due Apr 10). Tripwire: If staging endpoint isn't live by Apr 3, we execute Contingency B—ship behind our thin 120-line adapter over v1 polling (capped at 500 items/workspace for GA) with zero slip to our Apr 24 launch, migrating transparently once v2 lands."*
-
-### EVAL Q4: Which mandatory XFN Office Hours and Launch Gates (`/partner`, `/sec`, `/sre`, `/qa`, `/pmm`) apply, and when are their inputs locked?
-- **Weak Answer (Fails Bar)**: *"We'll loop in Security, Partnerships, and SRE right before we deploy to production."* (Guaranteed multi-week launch block.)
-- **L6/L7 Google-Way EVAL Answer**: *"Ariane Gate Schedule: `/partner` + `/sec` External Approvals/ToS & Threat/Privacy Office Hours at Design Doc lock (T-4 weeks); `/sre` PRR & SLO review at M2 staging soak (T-2 weeks); `/qa` Dogfood Bug-Bash + Golden Eval freeze (T-10 days); `/pmm` narrative & docs lock (T-7 days). Final Go/No-Go poll at T-48h."*
-
-### EVAL Q5: If capacity drops 25% or an unexpected rock surfaces mid-build, what is the pre-agreed P0 vs. P1 scope cutline?
-- **Weak Answer (Fails Bar)**: *"Everything in the spec is required for launch; the team will just work harder."* (Leads to burnout, rushed quality defects, and missed dates anyway.)
-- **L6/L7 Google-Way EVAL Answer**: *"Pre-aligned with `/pm` Decider: P0 Must-Ship = core single-workspace triage flow + Slack alert deep-link + read-only export. Pre-approved P1 Load-Shed Cutline (shed in reverse order if needed): (1) Custom PDF branding, (2) Bulk historical backfill >14 days, (3) Multi-webhook fanout."*
+1. **`GQ1` — Critical-Path DAG & Hardest-Risk-First Sequencing**: *Is the true dependency critical path mapped so the highest-uncertainty integration seams and irreversible contracts are retired in Milestone 0 rather than deferred to the end?*
+   - **Probes**: Risk-retired execution ordering vs. late-stage waterfall integration traps.
+2. **`GQ2` — Single-Threaded DRI & Binary Exit Criteria**: *Does every milestone and workstream have exactly one accountable owner (DRI) and a falsifiable, binary definition of done (zero subjective "% complete")?*
+   - **Probes**: Crisp execution accountability vs. diffused ownership and "80% done" illusions.
+3. **`GQ3` — External Dependency Tripwires & Pre-Committed Fallbacks**: *Does every external team, vendor, or partner dependency carry a dated leading-indicator tripwire and an executable fallback plan if it slips?*
+   - **Probes**: Self-contained schedule resilience vs. passive waiting on external promises.
+4. **`GQ4` — Backward-Planned XFN Gates & Approval Lead Times**: *Are mandatory XFN reviews and external sign-off queues (`/partner`, `/sec`, `/sre`, `/qa`, `/pmm`) backward-planned early enough to absorb required changes before launch?*
+   - **Probes**: Smooth Ariane launch readiness vs. T-48h review ambushes.
+5. **`GQ5` — Pre-Aligned P0 vs. P1 Load-Shed Cutline**: *Is there an explicit, Decider-approved scope cutline specifying which P1 items drop automatically—without sacrificing quality—if capacity shrinks or unexpected complexity emerges?*
+   - **Probes**: Realistic scope/date/quality governance vs. "everything is P0" magical thinking.
 
 ---
 
-## 7. Sign-Off Rubric
+## 7. Five Binary EVAL Scoring Guides (`0` vs. `1` Ranking Rubric)
 
-- **`LGTM`**: De-risked critical-path DAG, single DRI + binary exit criteria per milestone, external dependencies paired with tripwires & fallbacks, early XFN gate schedule, pre-agreed P0/P1 scope cutline.
-- **`LGTM with comments`**: Execution structure solid; minor date buffers, DRI handoffs, or dogfood entry criteria to sharpen.
-- **`BLOCKING DISSENT`**: Waterfall "integrate at the end" schedule, shared/ambiguous ownership, unmitigated external blockers, late XFN gate ambush, or refusal to define a P0 cutline.
+Grade each Guiding Question strictly as **`0` (Fails L6/L7 Bar)** or **`1` (Meets L6/L7 Google-Way Bar)**—no partial `0.5` scores.
+
+### `EVAL-1` (scores `GQ1`: Critical-Path DAG & Hardest-Risk-First Sequencing)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff dependencies form an explicit sequence (DAG) whose earliest milestone proves end-to-end integration across the highest-risk boundary.
+- **`Score = 0` Example**: *"Weeks 1–4 build standalone workstreams in parallel; Week 5 integrates everything; Week 6 tests and launches."* (Classic late-integration explosion.)
+- **`Score = 1` Example**: *"Milestone M0 (Week 1) ships a thin end-to-end walking skeleton across all critical contracts (`Auth → Core Engine → Output`) in staging; Weeks 2–4 scale features in parallel against verified seams."*
+
+### `EVAL-2` (scores `GQ2`: Single-Threaded DRI & Binary Exit Criteria)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff every milestone lists a single individual/role DRI (never "Team A & Team B") paired with an objective pass/fail verification artifact.
+- **`Score = 0` Example**: *"Milestone 2 (Owner: Product & Eng) — Core workflow ~85% complete."* (Shared ownership = zero ownership; "% complete" is unfalsifiable.)
+- **`Score = 1` Example**: *"Milestone 2 (DRI: `@swe-lead`; Target: Day 14) — Exit Criterion: Automated golden suite passes 100% of P0 journeys end-to-end in staging with zero manual intervention."*
+
+### `EVAL-3` (scores `GQ3`: External Dependency Tripwires & Pre-Committed Fallbacks)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff every external dependency specifies `(a)` a check-in tripwire date well ahead of the critical-path need date and `(b)` a concrete degraded/adapter contingency requiring zero external cooperation.
+- **`Score = 0` Example**: *"Depends on Upstream Team delivering their v2 API before our launch window; flagged as Medium risk."* (Names the risk with zero trigger date or contingency action.)
+- **`Score = 1` Example**: *"Dependency: Upstream v2 API needed by May 15. Tripwire: If staging contract isn't live by May 1, trigger Contingency B—ship behind our local batch-import adapter with zero launch slip, migrating transparently post-GA."*
+
+### `EVAL-4` (scores `GQ4`: Backward-Planned XFN Gates & Approval Lead Times)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff XFN Office Hours and external approval lead times (`/partner`, `/sec`, `/sre`, `/qa`, `/pmm`) are scheduled at architecture/draft lock (weeks ahead of launch), not exclusively at final sign-off.
+- **`Score = 0` Example**: *"Final week includes Security review, Privacy sign-off, Partner approval, Bug Bash, and GA launch."* (Guarantees a multi-week launch delay when any gate requests architectural edits.)
+- **`Score = 1` Example**: *"Backward-planned gates: `/partner` & `/sec` boundary/approval review at Design Lock (T-4w); `/sre` readiness check at staging soak (T-2w); `/qa` Bug Bash & eval freeze (T-10d); `/pmm` narrative lock (T-7d); Go/No-Go poll (T-48h)."*
+
+### `EVAL-5` (scores `GQ5`: Pre-Aligned P0 vs. P1 Load-Shed Cutline)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff scope is partitioned into non-negotiable P0 launch blockers versus ordered P1 fast-follows that shed cleanly if schedule variance exceeds buffer.
+- **`Score = 0` Example**: *"All 14 roadmap items are required for GA; the team will absorb surprises via overtime."* (Destroys quality bar and still misses the date.)
+- **`Score = 1` Example**: *"Locked P0 Cutline (4 core items proving primary user outcome). Ordered P1 Load-Shed List (custom export styling, historical backfill >30d, secondary notifications)—pre-authorized by `/pm` Decider to defer to v1.1 if M2 slips >3 days."*
+
+### Aggregate Ranking & Subagent Self-Improvement Gate
+- **`5 / 5` (`LGTM`)**: L6/L7 Google-Way bar met—ship immediately with zero extra revision turns.
+- **`4 / 5` (`LGTM with targeted patch`)**: Apply a surgical 1-pass delta edit *only* to the single `0`-scored dimension.
+- **`≤ 3 / 5` (`BLOCKING DISSENT`)**: Mandatory surgical self-improvement loop on all `0`-scored dimensions (max 2 subagent rounds).

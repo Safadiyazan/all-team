@@ -66,32 +66,53 @@ Whether the deliverable is an AI/ML system, a core backend algorithm, a product 
 
 ---
 
-## 6. EVAL Questions & Model L6/L7 EVAL Answers
+## 6. Five Guiding Evaluation Questions (Subagent Audit Prompts)
 
-### EVAL Q1: How can our primary metric be gamed (Goodhart's Law), and are counterfactual denominators logged symmetrically?
-- **Weak Answer (Fails Bar)**: *"We track total AI suggestions clicked by treatment users versus overall active users in control."* (Gameable by spammy prompts AND fatally biased by comparing engaged clickers against all control users.)
-- **L6/L7 Google-Way EVAL Answer**: *"North Star: **Retained Accepted Outcomes per Eligible Opportunity** (accepted AND un-reverted after 10 min / symmetric `eligible_opportunity` event logged identically in Control and Treatment right before rendering). Guardrails: Undo/Dismissal rate (+2pp max), P50 task time (non-inferior), and 14-day cohort retention (-0.5pp max)."*
+An independent **Evaluator Subagent** invokes these 5 macro-strategic questions against any `/sci` or quantitative/modeling artifact (AI/ML pipeline, algorithm, metric/experiment GDoc, sizing/financial GSheet, evidence GSlides deck, or research prototype) to grade it and drive targeted self-improvement:
 
-### EVAL Q2: What is the human/oracle ceiling, does our proposed model beat a strong simple Level-1 baseline, and what does the ablation table prove?
-- **Weak Answer (Fails Bar)**: *"Our 5-agent LLM pipeline achieves 83% accuracy on our benchmark."* (No oracle ceiling, no simple baseline, un-ablated latency/cost bloat.)
-- **L6/L7 Google-Way EVAL Answer**: *"Human inter-annotator ceiling = 91.4% F1. On n=500 held-out docs: Regex Level-0 = 54.1%; Single-pass structured model + BM25 top-5 (Level-1) = 83.8% at 420ms ($0.0008/doc); 5-agent swarm = 84.3% at 6.8s ($0.019/doc). Leave-one-out ablation showed query-rewriting added 480ms for +0.2pp noise (deleted); Level-1 + targeted low-margin verification hits 88.6% at 790ms."*
-
-### EVAL Q3: How have we eliminated train/eval data leakage, selection bias, and confounding?
-- **Weak Answer (Fails Bar)**: *"We used a random 80/20 row split offline, and online we'll compare metrics 30 days pre-launch vs. 30 days post-launch."* (Random splits leak entity templates/temporal context; pre/post is confounded by seasonality.)
-- **L6/L7 Google-Way EVAL Answer**: *"Offline: Strict two-axis split by `tenant_id` AND temporal cutoff (`train/dev ≤ Oct 31`, `blind_test ≥ Nov 15`) with MinHash near-duplicate purging. Online: Cluster-randomized A/B at `workspace_id` level (preventing teammate spillover), powered at 80% for $\ge 1.9\text{pp}$ MDE over 2 full weekly cycles with CUPED adjustment (or matched Synthetic Control + placebo check if staggered rollout is required)."*
-
-### EVAL Q4: What is hiding behind the average—what do quantiles, cohort novelty decay, and the tail error taxonomy show?
-- **Weak Answer (Fails Bar)**: *"Average accuracy is 86% and average session time rose +12%."* (Averages hide P95 disasters and confuse user struggle with engagement.)
-- **L6/L7 Google-Way EVAL Answer**: *"Quantile & error audit (n=100 inspected failures): P50 latency dropped -28%, while +12% mean duration was driven by a 3% scanned-PDF tail getting stuck (42% of all errors stem from upstream OCR column transposition, not reasoning). Cohort split confirms Week-3 tenured lift (+6.4pp) holds steady after Week-1 novelty clicks decay."*
-
-### EVAL Q5: How is uncertainty quantified and calibrated so downstream decisions and UX handle low-confidence regimes safely?
-- **Weak Answer (Fails Bar)**: *"The model outputs a 1–100 confidence number in JSON, and our revenue sheet shows $1.42M exact Year-1 ARR."* (Uncalibrated verbalized LLM scores + false single-point deterministic forecast.)
-- **L6/L7 Google-Way EVAL Answer**: *"Model scores are calibrated via isotonic regression on logprob + retrieval margins (ECE reduced 0.24 → 0.038); predictions with calibrated $p < 0.82$ abstain to UXD's 1-click human confirm state (raising auto-action precision to 98.7%). Sizing model reports P10 / P50 / P90 range ($0.6M / $1.3M / $2.4M) driven by explicit conversion & partner-onboarding priors."*
+1. **`GQ1` — Anti-Goodhart Metrics & Symmetric Denominators**: *Is the primary objective paired with tension guardrails and measured over an identical counterfactual denominator so gaming and selection bias cannot masquerade as progress?*
+   - **Probes**: Valid outcome measurement vs. Goodharted proxies and biased denominators.
+2. **`GQ2` — Ceiling, Strong Simple Baseline & Ablation Proof**: *Has the proposed model, heuristic, or analytical complexity beaten a strong simple baseline toward a known upper bound, with every non-contributing component ablated away?*
+   - **Probes**: Parsimonious scientific value vs. un-baselined, over-engineered hype.
+3. **`GQ3` — Zero Leakage & Causal Identification**: *Are entity/temporal information leaks prevented and causal impacts isolated from confounding, seasonality, spillover, and underpowered noise?*
+   - **Probes**: True causal generalization vs. data leakage and correlation illusions.
+4. **`GQ4` — Distributional Skew, Decay & Tail Failure Taxonomy**: *Does the analysis look beneath misleading averages across quantiles (P50/P90), cohort novelty decay, and manually inspected failure categories?*
+   - **Probes**: Tail-aware scientific truth vs. aggregate-mean blindness.
+5. **`GQ5` — Calibrated Uncertainty & Low-Confidence Policy**: *Are predictions, estimates, and forecasts reported with calibrated probability or sensitivity bounds (`P10/P50/P90`), paired with explicit rules for abstaining or escalating under high uncertainty?*
+   - **Probes**: Calibrated decision theory vs. overconfident single-point guesswork.
 
 ---
 
-## 7. Sign-Off Rubric
+## 7. Five Binary EVAL Scoring Guides (`0` vs. `1` Ranking Rubric)
 
-- **`LGTM`**: Falsifiable mathematical/behavioral hypothesis, anti-Goodhart North Star + Guardrails with symmetric denominators, strong Level-1 baseline beaten + dead complexity ablated, zero-leakage causal design, calibrated uncertainty + inspected tail errors.
-- **`LGTM with comments`**: Rigorous methodology; minor covariate stratification, confidence-interval reporting, or Pareto cost points to tighten.
-- **`BLOCKING DISSENT`**: Opinions/anecdotes in place of data, complex model with no simple baseline or ablation, data leakage / selection bias / unpowered test, gameable vanity metrics, or uncalibrated single-point guesswork.
+Grade each Guiding Question strictly as **`0` (Fails L6/L7 Bar)** or **`1` (Meets L6/L7 Google-Way Bar)**—no partial `0.5` scores.
+
+### `EVAL-1` (scores `GQ1`: Anti-Goodhart Metrics & Symmetric Denominators)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the primary metric defines exact numerator/denominator exposure symmetrically across variants AND includes $\ge 2$ tension guardrails (quality/revert, latency/cost, or retention).
+- **`Score = 0` Example**: *"Success is measured by total outputs generated and comparing users who opted into the feature against non-users."* (Gameable volume metric + severe self-selection bias.)
+- **`Score = 1` Example**: *"Primary metric: Retained Successful Outcomes per Eligible Opportunity (logged identically at the eligibility checkpoint across Control and Treatment). Guardrails: User revert/override rate (+2pp max), P95 latency budget, and 14-day cohort retention non-inferiority."*
+
+### `EVAL-2` (scores `GQ2`: Ceiling, Strong Simple Baseline & Ablation Proof)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the artifact benchmarks against a strong simple Level-1 baseline (and estimates theoretical/human ceiling), justifying any added model/system complexity via incremental lift-vs-cost ablation.
+- **`Score = 0` Example**: *"Our multi-stage ensemble/agent workflow achieves 84% accuracy on our internal test cases."* (Zero baseline comparison; impossible to tell if a 20-line rule or single pass gets 85% at 1/10th the cost.)
+- **`Score = 1` Example**: *"Human ceiling = 92%. Simple deterministic/single-stage Level-1 baseline = 82% at 300ms; proposed 3-stage method = 88% at 650ms. Leave-one-out ablation proved Stage 2 contributed +0.1pp noise for +400ms latency, so Stage 2 was removed."*
+
+### `EVAL-3` (scores `GQ3`: Zero Leakage & Causal Identification)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff offline evaluations split strictly by entity + time (purging near-duplicates) AND online/real-world evaluations specify a powered randomized design (or quasi-experimental counterfactual with placebo checks).
+- **`Score = 0` Example**: *"Evaluated offline on a random 80/20 row split, and validated post-launch by comparing 30-day before-vs-after totals."* (Leaks entity templates/future context offline and confounds seasonality online.)
+- **`Score = 1` Example**: *"Offline split enforces strict entity disjointness AND temporal cutoff (`train ≤ T0`, `blind_test > T0 + gap`). Live rollout uses cluster-randomized A/B at org level powered at 80% for target MDE over 2 weekly cycles (or matched Synthetic Control validated on pre-trend placebos)."*
+
+### `EVAL-4` (scores `GQ4`: Distributional Skew, Decay & Tail Failure Taxonomy)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff reporting decomposes performance across quantiles/cohorts over time AND categorizes inspected errors into actionable root-cause buckets.
+- **`Score = 0` Example**: *"Mean score improved by +8% across the dataset; remaining errors are miscellaneous hard edge cases."* (Averages conceal catastrophic tail regressions and uninspected failure modes.)
+- **`Score = 1` Example**: *"Reports P50/P90/P99 distributions across new vs. tenured cohorts (verifying lift holds after Week-1 novelty decay) and categorizes 100 audited failures into 3 root causes (45% upstream input parsing, 35% multi-constraint conflict, 20% label ambiguity)."*
+
+### `EVAL-5` (scores `GQ5`: Calibrated Uncertainty & Low-Confidence Policy)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff models/forecasts quantify calibrated uncertainty (confidence intervals, ECE calibration, or `P10/P50/P90` sensitivity ranges) and define concrete abstention/fallback thresholds.
+- **`Score = 0` Example**: *"Prompts the model to output a 1–100 confidence integer, and forecasts exact Year-1 impact of $1,420,000."* (Uncalibrated verbal confidence + false single-point forecast precision.)
+- **`Score = 1` Example**: *"Calibrates confidence empirically on held-out data so low-margin cases ($p < \tau$) route safely to human confirmation, and presents impact models as `P10 / P50 / P90` ranges tied to explicit sensitivity drivers."*
+
+### Aggregate Ranking & Subagent Self-Improvement Gate
+- **`5 / 5` (`LGTM`)**: L6/L7 Google-Way bar met—ship immediately with zero extra revision turns.
+- **`4 / 5` (`LGTM with targeted patch`)**: Apply a surgical 1-pass delta edit *only* to the single `0`-scored dimension.
+- **`≤ 3 / 5` (`BLOCKING DISSENT`)**: Mandatory surgical self-improvement loop on all `0`-scored dimensions (max 2 subagent rounds; never fabricate synthetic numbers as real findings—state explicit priors/bounds).

@@ -22,7 +22,7 @@ The biggest trap in cross-functional work is **averaging 12 opinions into beige 
 | **1. Core Pod Ideation (`core`)** | `/pm`, `/tl`, `/uxr`, `/uxd`, `/swe`, `/sci` (6 Core Hats) | 0→1 problem framing, brainstorming 10x insights, shaping a new PRD, repo, deck, or modeling direction. | Falsifiable Thesis, 10x Mechanism, Core Tensions Resolved, Concrete v1 Draft/Blueprint |
 | **2. XFN Office Hours (`office-hours`)** | `/pm` + `/tl` + selected Ring-2 specialists (`/partner`, `/tpm`, `/sre`, `/sec`, `/pmm`, `/qa`) | De-risking partner negotiations/approvals/data reluctance, threat/privacy models, SLOs & scale, critical path, positioning decks, or eval harnesses. | Office-Hours Risk & Mitigation Ledger + Exact Artifact Diffs |
 | **3. Red-Team Dissent (`dissent`)** | 3–6 highest-friction hats for the artifact | Stress-testing a proposal, GDoc, GSlides deck, deal sheet, or PR before executive/partner review or heavy build investment. | Steelmanned Failure Modes, Fatal Flaw Audit & Hardened Counter-Design |
-| **4. Ariane Launch / Full Review (`launch` / `all`)** | All **12 `all-team` Hats** | Final Go/No-Go gate on a major deliverable (Code release, PRD/Design Doc sign-off, Partner/Exec Deck, Launch). | 12-Hat Ariane Sign-Off Matrix (`LGTM` / `LGTM w/ comments` / `BLOCKING DISSENT`) + Path to Green |
+| **4. Ariane Launch / Full Review (`launch` / `all`)** | All **12 `all-team` Hats** | Final Go/No-Go gate on a major deliverable (Code release, PRD/Design Doc sign-off, Partner/Exec Deck, Launch). | 12-Hat Parallel Subagent Binary (`0/1`) Sign-Off Matrix + Path to Green |
 
 ---
 
@@ -40,9 +40,28 @@ When the user invokes `/xfn` without specifying exact hats or mode, select the h
 
 ---
 
-## 4. EVAL Questions for Any `/xfn` Session
+## 4. Parallel Subagent Grading & Consolidated Self-Improvement
 
-1. **Did we surface genuine cross-hat tensions, or did every hat politely agree?** (If zero trade-offs collided, the review was shallow theater.)
-2. **Did we surface hidden human approvals and external partner/user data reluctance before assuming instant access?**
-3. **Were conflicts resolved via a sharp L6/L7 synthesis (or explicit Decider trade-off) rather than a bloated "do both" compromise?**
-4. **Did we produce or directly upgrade a concrete artifact (code, table, diagram, GDoc, GSlides, GSheet) rather than just talking about work?**
+To grade multi-hat deliverables quickly without sequential latency bloat:
+1. **Single Parallel Batch**: Invoke **one** `invoke_subagent` call passing an array of Evaluator Subagents (one per active hat, or grouped cleanly by ring; `Model: "inherit"`, `Workspace: "inherit"`). Each subagent loads its assigned `../<role>/<role>-hat.md` Sections 6 & 7 and scores `GQ1`–`GQ5` (`0` vs. `1`).
+2. **Consolidated Delta Pass**: Aggregate all `0`-scored findings across hats, resolve cross-hat trade-off collisions once via the Decider, apply **one unified surgical patch** to the artifact, and verify zero regressions (max 2 rounds).
+
+---
+
+## 5. Five Guiding Evaluation Questions (Subagent Audit Prompts)
+
+1. **`GQ1` — Authentic Cross-Hat Dissent**: *Did participating hats surface genuine domain collisions and blind spots rather than polite, repetitive agreement?*
+2. **`GQ2` — Constructive Mechanisms Over Pure Vetoes**: *Did every dissenting hat propose an actionable architectural, UX, scientific, or negotiation mechanism to reach green?*
+3. **`GQ3` — Sharp Decider Synthesis Over Mushy Compromise**: *Were cross-hat conflicts resolved via a clear Decider call ("Disagree & Commit") rather than a bloated "do everything" compromise?*
+4. **`GQ4` — Human Approvals & External Reluctance Surfaced**: *Were required user/admin/legal sign-offs and external partner data-sharing constraints accounted for upfront?*
+5. **`GQ5` — Concrete Upgraded Artifact Delivered**: *Did the session produce or directly upgrade a concrete deliverable graded at `5/5` (or `≥4/5` with explicit external gates) across active hats?*
+
+---
+
+## 6. Five Binary EVAL Scoring Guides (`0` vs. `1` Ranking Rubric)
+
+- **`EVAL-1` (`GQ1`)**: `0` = Hats echo generic praise with zero conflict; `1` = $\ge 2$ concrete cross-functional tensions (e.g., velocity vs. approval lead time, model depth vs. P99 latency) are explicitly exposed.
+- **`EVAL-2` (`GQ2`)**: `0` = Critics block without offering viable fixes; `1` = Every `0`-scored finding includes a concrete 1-line engineering, product, or deal mitigation.
+- **`EVAL-3` (`GQ3`)**: `0` = Concatenates conflicting wishlists into scope bloat; `1` = Makes an explicit Decider trade-off naming what wins, what yields, and why.
+- **`EVAL-4` (`GQ4`)**: `0` = Assumes frictionless raw data access and instant external sign-offs; `1` = Maps explicit human/org approval checkpoints and low-exposure fallbacks.
+- **`EVAL-5` (`GQ5`)**: `0` = Stops at abstract commentary; `1` = Ships a concrete, subagent-graded artifact + single-DRI P0 action table.

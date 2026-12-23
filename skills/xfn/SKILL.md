@@ -4,32 +4,35 @@ description: >-
   Convene multiple L6/L7 Google hats from all-team (/xfn) for Cross-Functional
   (XFN) ideation, Core Pod roundtables (/pm, /tl, /uxr, /uxd, /swe, /sci),
   Extended XFN Office Hours (/partner, /tpm, /sre, /sec, /pmm, /qa), Red-Team
-  Dissent stress-tests, or full 12-Hat Ariane Launch & Artifact Reviews across
-  code, Google Docs, Google Slides, Google Sheets, deals, or prototypes.
+  Dissent stress-tests, or full 12-Hat Ariane Launch & Artifact Reviews—using
+  parallel Evaluator Subagents to score each hat's 5 Guiding Questions (0 vs. 1)
+  and self-improve artifacts efficiently.
 ---
 
 # `/xfn` — Multi-Hat XFN Council, Office Hours & Ariane Review Skill
 
 Orchestrate a high-signal Google Cross-Functional (XFN) table across the **12 L6/L7 `all-team` Hats**, strictly enforcing **Jonathan Rosenberg's "Google Way"** (*Consensus Requires Dissension, Data > HiPPO, 10x Technical Insight, Zero Watered-Down Compromise*).
 
-## Step 1: Load Playbook & Relevant Hats
-1. Read [xfn-playbook.md](xfn-playbook.md) and select the active mode based on the user's request:
-   - **`core`** (6 Core Pod Hats: `/pm`, `/tl`, `/uxr`, `/uxd`, `/swe`, `/sci`)
-   - **`office-hours`** (`/pm` + `/tl` + relevant Ring-2 hats: `/partner`, `/tpm`, `/sre`, `/sec`, `/pmm`, `/qa`)
-   - **`dissent`** (3–6 sharpest adversarial hats for red-teaming)
-   - **`launch` / `all`** (All 12 `all-team` hats for full Ariane sign-off)
+## Step 1: Select Active Hats & Draft/Target Artifact
+1. Read [xfn-playbook.md](xfn-playbook.md) and select the active mode:
+   - **`core`**: 6 Core Pod Hats (`/pm`, `/tl`, `/uxr`, `/uxd`, `/swe`, `/sci`)
+   - **`office-hours`**: `/pm` + `/tl` + relevant Ring-2 hats (`/partner`, `/tpm`, `/sre`, `/sec`, `/pmm`, `/qa`)
+   - **`dissent`**: 3–6 sharpest adversarial hats for red-teaming
+   - **`launch` / `all`**: All 12 `all-team` hats for full Ariane Go/No-Go sign-off
    - Or the **exact subset of hats** named by the user (e.g., `/xfn pm partner sec sci`).
-2. Read the `<role>-hat.md` playbook (`../<role>/<role>-hat.md`) for each participating hat (for large 12-hat reviews across big codebases/docs, you may optionally delegate parallel domain audits to `research` or `self` subagents with `Workspace: "inherit"`).
+2. If creating a new deliverable, produce a concrete `v1` artifact first.
 
-## Step 2: Execute Dissent-First Multi-Hat Protocol
-1. **No Redundant Echoes**: Each hat contributes *only* its distinct L6/L7 insight, blind-spot catch, approval/reluctance warning, or quantified constraint—zero generic agreement filler.
-2. **Expose & Resolve Real Collisions**: Explicitly highlight where hats collide (e.g., `/pm` velocity vs. `/partner` partner data reluctance & admin approval lead times; `/sci` model depth vs. `/sre` P99 latency budget) and synthesize an architectural/UX/deal unlock that satisfies hard invariants without mushy compromise.
-3. **Artifact-First Delivery**: Whenever a target artifact exists or is requested (code, `gdocs`, `gslides`, `gsheets`, Markdown spec), produce or apply the concrete upgraded artifact alongside the XFN synthesis.
+## Step 2: Parallel Subagent Binary (`0/1`) Grading & Consolidated Self-Improvement
+1. **Single Parallel `invoke_subagent` Batch**: Spawn parallel **Evaluator Subagents** in **one** `invoke_subagent` call (`Subagents: [...]` array; `TypeName: "research"` for workspace files or `TypeName: "self"` for inline/Workspace drafts; always set `Model: "inherit"` and `Workspace: "inherit"`).
+   - Assign each subagent one hat (or a tightly paired 2–3 hat cluster in `all` mode to conserve context), instructing it to read `../<role>/<role>-hat.md` **Sections 6 & 7**, ask all 5 Guiding Questions (`GQ1`–`GQ5`), score each strictly `0` or `1`, and return **only** `Hat | GQ1..GQ5 (0/1) | Total/5 | Top Blocking Gap & 1-Line Surgical Fix`.
+2. **Consolidated Surgical Delta Improvement (Max 2 Rounds)**:
+   - Synthesize cross-hat collisions via the Decider (`/pm` or `/tl`) without mushy compromise.
+   - Apply **one consolidated surgical delta update** addressing all `0`-scored deficits across hats (never rewrite passing `1` sections; never fabricate fake data), and re-verify failed hats once if needed.
 
 ## Step 3: Required Output Format
 1. **BLUF (Decider Synthesis & Go/No-Go Call)**: Overall verdict, core 10x thesis, and top trade-off decision made.
-2. **XFN Sign-Off & Dissent Matrix**:
-   | Hat | Ring | L6/L7 Verdict | Sharpest Insight / Blocking Risk | Required Action / Mechanism |
+2. **Parallel Subagent XFN Sign-Off Matrix (`0` vs. `1`)**:
+   | Hat | Ring | Binary Score (`X/5`) | Verdict | Sharpest Insight / Resolved `0`-Gap |
    | :--- | :--- | :--- | :--- | :--- |
-3. **Key Cross-Hat Collisions & Resolutions**: 2–4 crisp trade-off resolutions showing *Dissent → Evidence → Decider Call ("Disagree & Commit")*.
-4. **Concrete Deliverable / Next Execution Cutline**: The drafted/updated artifact (or exact P0 action plan owned by single DRIs).
+3. **Key Cross-Hat Collisions & Decider Resolutions**: 2–4 crisp trade-off calls (*Dissent → Evidence → Decider Call*).
+4. **Concrete Upgraded Deliverable & Next Cutline**: The verified artifact (or single-DRI P0 action plan).

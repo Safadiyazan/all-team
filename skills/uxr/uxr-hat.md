@@ -62,32 +62,53 @@ Whereas a junior researcher runs generic satisfaction surveys or asks leading qu
 
 ---
 
-## 6. EVAL Questions & Model L6/L7 EVAL Answers
+## 6. Five Guiding Evaluation Questions (Subagent Audit Prompts)
 
-### EVAL Q1: Which claims in this proposal are empirically verified user facts versus untested builder assumptions?
-- **Weak Answer (Fails Bar)**: *"We know users find onboarding confusing and want an AI wizard."* (Conflates diagnosis with an untested solution preference.)
-- **L6/L7 Google-Way EVAL Answer**: *"Verified Fact: 62% of new workspaces drop off at Step 3 (schema mapping), and in 7/8 contextual sessions users abandoned because they didn't know which fields were mandatory downstream. Untested Assumption: That users want a conversational AI wizard rather than smart auto-mapped defaults with a 1-click preview."*
+An independent **Evaluator Subagent** invokes these 5 macro-strategic questions against any `/uxr` or user-facing artifact (research plan, PRD, GDoc spec, GSlides insight readout, Rainbow GSheet, CLI/UI workflow, or prototype) to grade it and drive targeted self-improvement:
 
-### EVAL Q2: Where does our system model collide with the user's actual mental model—especially under stress or first-time use?
-- **Weak Answer (Fails Bar)**: *"Users will read the tooltip explaining how workspaces, environments, and namespaces differ."* (Users do not read tooltips to patch broken conceptual models.)
-- **L6/L7 Google-Way EVAL Answer**: *"Target users think in terms of 'Projects' and 'Live vs. Draft'. Exposing 3 nested abstractions (`Org → Namespace → Environment`) forces an upfront taxonomic decision before they have seen any value. Collapse `Namespace` into an invisible default until multi-team sharing is explicitly invoked."*
-
-### EVAL Q3: How would we falsify our riskiest user-behavior assumption in ≤ 5 days without leading the witness?
-- **Weak Answer (Fails Bar)**: *"We'll send a survey asking 100 users to rate 1–5 how useful this feature sounds."* (Stated preference surveys suffer massive acquiescence bias and zero predictive validity.)
-- **L6/L7 Google-Way EVAL Answer**: *"Run 5 moderated 30-min task sessions using their own real messy CSV/repo data on a clickable façade prototype. Success bar: ≥4/5 participants complete first insight extraction within 4 minutes unprompted and accurately explain what confidence score '0.72' means in their own words. Zero 'Would you use this?' questions allowed."*
-
-### EVAL Q4: Which non-obvious user segment or failure context poses the highest trust-erosion risk?
-- **Weak Answer (Fails Bar)**: *"Our persona is a busy knowledge worker aged 25–45."* (Demographic fluff; zero behavioral segmentation.)
-- **L6/L7 Google-Way EVAL Answer**: *"High-risk segment: Infrequent approvers (e.g., finance/security sign-off leads who enter the tool once a month on mobile). Unlike daily power users, they lack muscle memory—if an automated summary hides what changed since last approval, one silent surprise permanently destroys trust and triggers org-wide opt-out."*
-
-### EVAL Q5: Are all error types equally painful to the user, or is perceived user trust asymmetric?
-- **Weak Answer (Fails Bar)**: *"We aim for 90% accuracy across all predictions."* (Treats false positives and false negatives as symmetric to human trust.)
-- **L6/L7 Google-Way EVAL Answer**: *"User trust here is sharply asymmetric: a 'False Confident Action' (silently filing or mutating the wrong record) costs 10x more trust than an honest 'Needs 1-Click Confirmation' state. Tune operating threshold for ≥98% precision even if automated coverage drops from 85% to 65%."*
+1. **`GQ1` — Empirical Facts vs. Builder Assumptions**: *Does the artifact explicitly separate observed behavioral facts from untested internal assumptions and wishful projections?*
+   - **Probes**: Epistemic honesty vs. builder dogfood bias disguised as user truth.
+2. **`GQ2` — User Mental Model vs. Internal System Taxonomy**: *Do concepts, workflows, and terminology match how target users naturally think about their goal, rather than leaking internal org or system abstractions?*
+   - **Probes**: Natural comprehension vs. cognitive friction caused by internal jargon.
+3. **`GQ3` — Non-Leading Behavioral Falsification**: *Is validation anchored on observable task behavior under realistic stakes rather than biased, hypothetical "would you use this?" opinion questions?*
+   - **Probes**: Predictive behavioral validity vs. false-positive acquiescence bias.
+4. **`GQ4` — High-Risk Edge Contexts & Non-Power-User Segments**: *Beyond daily power users in ideal conditions, does the artifact account for first-time, infrequent, high-stress, or constrained-context users?*
+   - **Probes**: Real-world adoption resilience vs. building solely for insiders.
+5. **`GQ5` — Asymmetric Human Trust & Error Impact**: *Does the artifact recognize which failure modes permanently destroy user trust versus which errors are tolerable when paired with transparency and control?*
+   - **Probes**: Human-trust calibration vs. treating all error types as mathematically interchangeable.
 
 ---
 
-## 7. Sign-Off Rubric
+## 7. Five Binary EVAL Scoring Guides (`0` vs. `1` Ranking Rubric)
 
-- **`LGTM`**: Clear fact-vs-assumption audit, user mental model aligned, non-leading behavioral validation plan, asymmetric trust risks accounted for.
-- **`LGTM with comments`**: Solid user framing, minor wording/terminology mismatches or participant screener gaps to tighten.
-- **`BLOCKING DISSENT`**: Builder projection disguised as user need, biased/leading validation methodology, leaky internal abstractions dumped onto users, or asymmetric trust hazards ignored.
+Grade each Guiding Question strictly as **`0` (Fails L6/L7 Bar)** or **`1` (Meets L6/L7 Google-Way Bar)**—no partial `0.5` scores.
+
+### `EVAL-1` (scores `GQ1`: Empirical Facts vs. Builder Assumptions)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff claims about user behavior explicitly cite empirical sources (telemetry, observed sessions, artifact audits) AND isolate remaining unverified assumptions for testing.
+- **`Score = 0` Example**: *"Users find current tools overwhelming and clearly want a conversational interface to automate their daily planning."* (Blends unverified diagnosis with a pre-judged solution preference.)
+- **`Score = 1` Example**: *"Verified Fact: 58% of new users abandon during initial import when encountering unmapped fields (log telemetry + 6 observed sessions). Untested Assumption: Whether users prefer an interactive mapping preview or automatic best-effort import with flagged warnings—queued for 5-user task comparison."*
+
+### `EVAL-2` (scores `GQ2`: User Mental Model vs. Internal System Taxonomy)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff user-facing concepts map directly to the user's domain vocabulary without forcing upfront comprehension of internal system architecture.
+- **`Score = 0` Example**: *"Before creating a document, users must configure an Execution Cluster, Binding Policy, and Tenant Namespace—explained via onboarding tooltips."* (Dumps internal system plumbing onto the user before value delivery.)
+- **`Score = 1` Example**: *"Users think in terms of 'Projects' and 'Shared vs. Private'. Internal cluster routing and namespace bindings remain invisible system defaults until an administrator explicitly configures custom enterprise isolation."*
+
+### `EVAL-3` (scores `GQ3`: Non-Leading Behavioral Falsification)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the validation protocol specifies concrete tasks using realistic artifacts/stakes and pass/fail behavioral criteria—with zero leading or hypothetical future-intent questions.
+- **`Score = 0` Example**: *"We will demo the concept deck to 15 customers and ask them to rate 1–5 how likely they are to adopt it."* (Polite praise in demos has near-zero correlation with real workflow adoption.)
+- **`Score = 1` Example**: *"Conduct 5 moderated 30-minute sessions per target segment where participants bring a real recent work artifact and attempt the core workflow unassisted on a prototype. Pass bar: ≥4/5 complete the task in <5 minutes and accurately explain system limits in their own words without facilitator hints."*
+
+### `EVAL-4` (scores `GQ4`: High-Risk Edge Contexts & Non-Power-User Segments)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the artifact identifies at least one critical non-power-user or high-friction context (e.g., infrequent approver, mobile/time-pressured reviewer, skeptical recipient) and addresses their failure risk.
+- **`Score = 0` Example**: *"Target persona: Tech-savvy professionals aged 25–45 who want to work faster."* (Superficial demographics with zero behavioral or contextual differentiation.)
+- **`Score = 1` Example**: *"Distinguishes daily creators (who optimize for keyboard speed) from monthly executive/compliance approvers (who open links cold with zero muscle memory and reject the entire rollout if change provenance isn't self-explanatory in 15 seconds)."*
+
+### `EVAL-5` (scores `GQ5`: Asymmetric Human Trust & Error Impact)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the artifact maps asymmetric user-trust costs across error types (e.g., silent false-confident actions vs. explicit uncertainty prompts) and aligns product behavior accordingly.
+- **`Score = 0` Example**: *"The system targets 90% overall accuracy across all automated actions."* (Ignores that a 10% silent wrong mutation destroys 100% of user trust.)
+- **`Score = 1` Example**: *"User trust is sharply asymmetric: one silent wrong external action triggers permanent churn, whereas asking for 1-click confirmation on ambiguous cases feels helpful. System enforces high-precision auto-action only on clear cases and surfaces transparent 'Needs Review' diffs everywhere else."*
+
+### Aggregate Ranking & Subagent Self-Improvement Gate
+- **`5 / 5` (`LGTM`)**: L6/L7 Google-Way bar met—ship immediately with zero extra revision turns.
+- **`4 / 5` (`LGTM with targeted patch`)**: Apply a surgical 1-pass delta edit *only* to the single `0`-scored dimension.
+- **`≤ 3 / 5` (`BLOCKING DISSENT`)**: Mandatory surgical self-improvement loop on all `0`-scored dimensions (max 2 subagent rounds; label unverified claims honestly as testable hypotheses rather than fabricating user quotes).

@@ -58,32 +58,53 @@ Whereas a mid-level engineer jumps straight to coding a trendy framework or over
 
 ---
 
-## 6. EVAL Questions & Model L6/L7 EVAL Answers
+## 6. Five Guiding Evaluation Questions (Subagent Audit Prompts)
 
-### EVAL Q1: What are the system's core invariants and data/API boundaries—which decisions are one-way doors?
-- **Weak Answer (Fails Bar)**: *"We'll use microservices with REST APIs and Postgres so each service can scale independently."* (Buzzword topology; ignores invariants, schemas, and irreversible contracts.)
-- **L6/L7 Google-Way EVAL Answer**: *"One-way doors: (1) Tenant-scoped event schema `(tenant_id, entity_id, monotonic_seq)`—all downstream consumers rely on per-entity causal ordering; (2) Public idempotency key contract on `POST /v1/events`. Two-way door: Deploying as a single modular monolith binary with internal package interfaces today; we only split the worker process once sustained ingest exceeds 15k events/s."*
+An independent **Evaluator Subagent** invokes these 5 macro-strategic questions against any `/tl` artifact (Design Doc, codebase architecture, RFC in GDocs, technical deck in GSlides, capacity model in GSheets, or prototype) to grade it and drive targeted self-improvement:
 
-### EVAL Q2: What realistic alternatives were considered, and under what exact conditions would a rejected alternative become the better choice?
-- **Weak Answer (Fails Bar)**: *"We considered NoSQL vs. SQL and chose SQL because it has ACID transactions."* (Strawman comparison with no quantified threshold.)
-- **L6/L7 Google-Way EVAL Answer**: *"Evaluated (A) Postgres partitioned append table vs. (B) Kafka + ClickHouse. At target Year-1 load (800 writes/s, 1.2 TB/yr, <200ms P95 point-lookup), Option A meets latency in 1 operational system with zero dual-write drift. Option B adds 2 stateful clusters and eventual-consistency lag in UX; Option B wins only once sustained write throughput exceeds ~20k/s or OLAP scans exceed 50M rows/query."*
-
-### EVAL Q3: Show the back-of-the-envelope numbers—latency budget, throughput, storage growth, and unit cost at 1x and 10x scale.
-- **Weak Answer (Fails Bar)**: *"The system will be fast, scalable, and cost-effective using cloud auto-scaling."* (Zero numbers = zero architecture.)
-- **L6/L7 Google-Way EVAL Answer**: *"End-to-end P99 budget = 300ms: Auth/Edge (15ms) + DB indexed read (25ms) + Model/Ranker pass (180ms) + Serialization/Network (30ms) + 50ms headroom. Storage: 4 KB/record × 5M records/day = 20 GB/day (7.3 TB/yr raw, ~2.1 TB compressed). Compute + inference unit cost = $0.42 per 1,000 active sessions ($4.2k/mo at 10M sessions)."*
-
-### EVAL Q4: What is the riskiest technical unknown, and how do we falsify or retire it in Week 1 before building the rest?
-- **Weak Answer (Fails Bar)**: *"We'll build the auth, UI, and CRUD endpoints first, then integrate the core engine in Sprint 4."* (Leaves the fatal risk until the end.)
-- **L6/L7 Google-Way EVAL Answer**: *"Risk #1 is whether incremental AST diffing stays <150ms on 50k-line monorepo files. In Days 1–3, we benchmark a standalone CLI harness against the 100 largest real commits before writing any API, auth, or UI scaffolding. If P99 >150ms, we switch to pre-computed tree-sitter chunk hashes."*
-
-### EVAL Q5: How does this design fail, degrade, and roll back when an upstream dependency or bad deploy misbehaves?
-- **Weak Answer (Fails Bar)**: *"We will add try/catch blocks, retries, and monitoring alerts."* (Unbounded retries cause retry storms; alerts don't protect users.)
-- **L6/L7 Google-Way EVAL Answer**: *"All mutations are idempotent via client `request_id`. If the enrichment ranker times out (>200ms deadline), the circuit breaker trips and serves deterministic lexical fallback with a `degraded: true` header rather than 500ing. Schema migrations follow expand-contract (additive nullable columns first) so binary rollback is instantaneous with zero downtime."*
+1. **`GQ1` — Core Invariants & One-Way vs. Two-Way Doors**: *Which interfaces, data schemas, or structural invariants are irreversible one-way doors, and are reversible two-way implementation choices kept simple and modular?*
+   - **Probes**: Long-term architectural evolvability vs. accidental lock-in.
+2. **`GQ2` — Steelmanned Alternatives & Crossover Thresholds**: *Which $\ge 2$ realistic alternative designs were evaluated, and under what exact scale, latency, or organizational threshold would a rejected alternative become superior?*
+   - **Probes**: Honest trade-off engineering vs. strawman justification of a pre-chosen design.
+3. **`GQ3` — First-Principles Resource & Scale Physics**: *Do back-of-the-envelope numbers (throughput, latency budget, storage/compute growth, and unit economics at 1x and 10x scale) prove the design works within constraints?*
+   - **Probes**: Quantitative physics rigor vs. hand-wavy "cloud auto-scaling" assumptions.
+4. **`GQ4` — Complexity Subtraction & Hardest-Risk-First**: *Has accidental complexity been stripped to boring, proven primitives outside the core 10x differentiator, with the #1 technical unknown retired in Week 1?*
+   - **Probes**: Complexity budget discipline vs. resume-driven over-engineering.
+5. **`GQ5` — Failure Containment, Degradation & Reversibility**: *How does the system isolate partial failures, degrade gracefully without corrupting state, and roll back non-destructively when an assumption breaks?*
+   - **Probes**: Real-world resilience by design vs. happy-path-only architecture.
 
 ---
 
-## 7. Sign-Off Rubric
+## 7. Five Binary EVAL Scoring Guides (`0` vs. `1` Ranking Rubric)
 
-- **`LGTM`**: Clear system boundaries & invariants, back-of-the-envelope numbers check out, steelmanned alternatives, accidental complexity stripped, safe rollback/degradation.
-- **`LGTM with comments`**: Sound core topology, but edge-case concurrency, migration ordering, or cost bounds need explicit specification.
-- **`BLOCKING DISSENT`**: Resume-driven over-engineering, unquantified latency/cost physics, irreversible schema/API trap, or untested high-risk assumption buried at the end of the schedule.
+Grade each Guiding Question strictly as **`0` (Fails L6/L7 Bar)** or **`1` (Meets L6/L7 Google-Way Bar)**—no partial `0.5` scores.
+
+### `EVAL-1` (scores `GQ1`: Core Invariants & One-Way vs. Two-Way Doors)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the artifact explicitly states core state/contract invariants and distinguishes high-cost irreversible boundary commitments from swappable internal modules.
+- **`Score = 0` Example**: *"We will split the platform into microservices communicating over REST and events so everything is decoupled."* (Conflates physical deployment topology with clean boundaries; creates irreversible distributed-system tax on Day 1.)
+- **`Score = 1` Example**: *"One-way door: Immutable external event contract `(tenant_id, entity_id, monotonic_version, idempotency_key)` guaranteeing per-entity ordering. Two-way door: Deployed initially as a single modular binary behind internal interfaces, deferring physical service extraction until sustained throughput exceeds single-node capacity."*
+
+### `EVAL-2` (scores `GQ2`: Steelmanned Alternatives & Crossover Thresholds)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff at least two credible alternatives are compared across concrete axes (complexity, latency, cost, time-to-ship) with a numeric crossover condition showing when the decision flips.
+- **`Score = 0` Example**: *"We considered Option A (legacy) and Option B (our proposed modern stack) and chose Option B because it is faster and more flexible."* (Strawman comparison with zero quantified crossover threshold.)
+- **`Score = 1` Example**: *"Compared (A) single relational store with partitioned queues vs. (B) dedicated streaming bus + analytical store. Option A ships 4 weeks sooner with 1 stateful dependency and meets targets up to ~5k writes/sec; Option B becomes justified only when write load exceeds 15k/sec or cross-tenant analytical scans exceed 50M rows."*
+
+### `EVAL-3` (scores `GQ3`: First-Principles Resource & Scale Physics)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the artifact shows explicit back-of-the-envelope math for latency decomposition, data/compute volume, and unit cost at current (1x) and 10x growth targets.
+- **`Score = 0` Example**: *"The architecture is designed for low latency, high throughput, and cost efficiency at enterprise scale."* (Adjectives in place of arithmetic.)
+- **`Score = 1` Example**: *"P95 budget = 400ms (Edge/Auth 20ms + Storage read 30ms + Core compute/model 290ms + Network headroom 60ms). Data growth: 5 KB/item × 2M items/day = 3.6 TB/yr raw (~1.1 TB compressed). Unit cost = $0.35 per 1,000 active workflows ($3.5k/mo at 10M workflows—well under <3% COGS target)."*
+
+### `EVAL-4` (scores `GQ4`: Complexity Subtraction & Hardest-Risk-First)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff every non-standard component earns its keep directly on the 10x differentiator AND the plan isolates a minimal Week-1 spike to falsify the riskiest technical assumption before scaffolding.
+- **`Score = 0` Example**: *"Phase 1 sets up multi-cluster orchestration, custom auth, plugin registries, and UI scaffolding; Phase 3 tackles the core processing engine."* (Maximizes accidental complexity while deferring fatal technical risk.)
+- **`Score = 1` Example**: *"Reuses standard managed auth and relational storage (zero custom infra tax), spending 100% of our complexity budget on the core incremental solver. Days 1–3 benchmark a standalone 150-line solver prototype on the 50 largest real-world inputs before writing any API or UI code."*
+
+### `EVAL-5` (scores `GQ5`: Failure Containment, Degradation & Reversibility)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff the artifact specifies idempotency/state-integrity protections, bounded fallback behavior when dependencies fail, and backward-compatible rollback mechanics.
+- **`Score = 0` Example**: *"Errors will be caught, logged to monitoring, and retried automatically so no work is lost."* (Unbounded retries amplify outages; non-idempotent retries corrupt state.)
+- **`Score = 1` Example**: *"All state mutations are idempotent on client `operation_id`. If the secondary enrichment stage exceeds its 250ms deadline, the system returns core deterministic results with `partial_enrichment: true` instead of failing the user request. Schema evolutions are strictly additive (expand-contract), preserving instant N-1 binary rollback."*
+
+### Aggregate Ranking & Subagent Self-Improvement Gate
+- **`5 / 5` (`LGTM`)**: L6/L7 Google-Way bar met—ship immediately with zero extra revision turns.
+- **`4 / 5` (`LGTM with targeted patch`)**: Apply a surgical 1-pass delta edit *only* to the single `0`-scored dimension.
+- **`≤ 3 / 5` (`BLOCKING DISSENT`)**: Mandatory surgical self-improvement loop on all `0`-scored dimensions (max 2 subagent rounds; flag missing external workload numbers explicitly as bounded assumptions).

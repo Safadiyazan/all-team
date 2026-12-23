@@ -139,10 +139,35 @@ Every hat in `all-team` is designed to operate across **any deliverable medium**
 
 ---
 
-## 6. The Google XFN Verdict Protocol
+## 6. Subagent Closed-Loop Binary (`0/1`) Evaluation & Efficient Self-Improvement
 
-Every hat review concludes with an explicit, unambiguous L6/L7 verdict:
+To eliminate self-grading confirmation bias while keeping token cost and latency minimal, every hat in `all-team` ends with **two standardized evaluation sections**:
+1. **Section 6 (`GQ1`–`GQ5`)**: Five macro-strategic, artifact-agnostic **Guiding Evaluation Questions** designed to be asked by an isolated **Evaluator Subagent**.
+2. **Section 7 (`EVAL-1`–`EVAL-5`)**: Five **Binary (`0` vs. `1`) EVAL Scoring Guides** providing crisp pass/fail decision rules alongside concrete macro-strategy `Score = 0` and `Score = 1` calibration examples.
 
-- **`LGTM` (Looks Good To Me)**: Meets the L6/L7 Google bar. Ready to ship or advance.
-- **`LGTM with comments / nits`**: Approved to proceed once specific, non-blocking refinements are applied.
-- **`BLOCKING DISSENT (Needs Resolution)`**: Identifies a concrete, high-severity flaw (broken user premise, unmitigated threat, unscalable architecture, missing falsifiable metric, or quality regression) accompanied by a **concrete path to green**.
+```mermaid
+flowchart LR
+    Draft["1. Active Hat(s)\nDraft v1 Concrete Artifact"] --> Sub["2. Isolated Evaluator Subagent(s)\nAsk GQ1-GQ5 & Grade 0 vs. 1"]
+    Sub --> Gate{"Score == 5/5?"}
+    Gate -->|"Yes (5/5)"| Ship["3a. Early Exit & Ship\n(Zero Wasted Tokens — LGTM)"]
+    Gate -->|"No (< 5/5, Round <= 2)"| Patch["3b. Surgical Delta Patch\n(Edit ONLY 0-Scored Gaps)"]
+    Patch --> Sub
+```
+
+### Efficiency & Anti-Bias Rules
+- **Fresh-Context Subagent Grading**: Invoke `invoke_subagent` (`TypeName: "research"` for workspace files or `TypeName: "self"` for inline/Workspace drafts; always `Model: "inherit"`, `Workspace: "inherit"`). Never grade your own draft inside the same unchallenged thought loop.
+- **Parallel Multi-Hat Batching**: In `/xfn` or `/sprint`, launch all participating hat evaluators concurrently inside a **single `invoke_subagent` `Subagents: [...]` array call** (`1` wall-clock turn instead of $N$ sequential turns).
+- **Compact Output Contract**: Evaluators return **only** `GQ# | Score (0 or 1) | Evidence/Gap | 1-Line Surgical Fix (if 0)` + `Total: X/5`—zero verbose prose essays.
+- **Surgical Delta-Only Self-Improvement (Max 2 Rounds)**:
+  - **`5/5`**: Exit immediately and deliver.
+  - **`< 5/5`**: Patch **only** the sections that scored `0` (never regenerate passing `1` sections from scratch; never fabricate fake empirical numbers—declare bounded assumptions or explicit data-collection gates where real-world data is pending), and re-verify failed items once (hard cap of **2 rounds**).
+
+---
+
+## 7. The Google XFN Verdict Protocol
+
+Every hat review maps its binary `0–5` subagent evaluation score directly to an unambiguous L6/L7 verdict:
+
+- **`LGTM` (`5 / 5`)**: Meets the L6/L7 Google-Way bar across all 5 dimensions. Ready to ship or advance.
+- **`LGTM with comments / targeted patch` (`4 / 5`)**: Core thesis and structure sound; 1 non-fatal gap resolved via surgical delta patch or tracked follow-up.
+- **`BLOCKING DISSENT (Needs Resolution)` (`≤ 3 / 5`)**: Identifies concrete, high-severity structural flaws accompanied by a **concrete path to green** via the surgical delta self-improvement loop.

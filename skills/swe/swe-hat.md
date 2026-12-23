@@ -58,32 +58,53 @@ Whereas a junior developer writes clever, brittle "works-on-my-machine" code wit
 
 ---
 
-## 6. EVAL Questions & Model L6/L7 EVAL Answers
+## 6. Five Guiding Evaluation Questions (Subagent Audit Prompts)
 
-### EVAL Q1: Are core domain invariants enforced by types/construction, or scattered across defensive `if` checks?
-- **Weak Answer (Fails Bar)**: *"We pass around a `Map<String, Any>` / raw dict and check `if (user != null && status == 'ACTIVE')` in each handler."* (Guaranteed `KeyError` / `NullPointerException` drift across callers.)
-- **L6/L7 Google-Way EVAL Answer**: *"Parse, don't validate: raw JSON is parsed once at the HTTP boundary into an immutable discriminated union (`UnverifiedOrder | ValidatedOrder | SettledOrder`). Downstream billing functions accept only `ValidatedOrder`, making unvalidated settlement a compile-time error."*
+An independent **Evaluator Subagent** invokes these 5 macro-strategic questions against any `/swe` artifact (production code, PR/diff, script/automation, technical implementation GDoc, benchmark GSheet, or executable prototype) to grade it and drive targeted self-improvement:
 
-### EVAL Q2: Do the tests verify observable behavior under realistic edge cases, or just mock the implementation to itself?
-- **Weak Answer (Fails Bar)**: *"We have 95% line coverage by mocking the repository and asserting `repo.save` was called once."* (Tests pass even if the SQL query has a syntax error or race condition.)
-- **L6/L7 Google-Way EVAL Answer**: *"Tests run hermetically against an ephemeral real SQLite/Postgres testcontainer and assert observable state invariants across 6 critical boundaries: empty payload, duplicate concurrent `request_id` (race test), UTF-8 multi-byte boundary truncation, upstream 504 timeout mid-stream, clock rollover across UTC midnight, and max-payload limit + 1 byte."*
-
-### EVAL Q3: What happens to resources (memory, file descriptors, goroutines/threads, connections) under burst load or slow consumers?
-- **Weak Answer (Fails Bar)**: *"We spawn an async task for every incoming item and buffer results in an array before returning."* (OOM crash on the first large tenant or slow downstream consumer.)
-- **L6/L7 Google-Way EVAL Answer**: *"Bounded concurrency pool (`max_workers=16`) paired with a bounded ring/channel (`capacity=256`) and propagated `context` deadlines (5s). Streaming responses flush chunk-by-chunk (`O(chunk)` peak RSS regardless of total stream length), and `429 Retry-After` triggers cleanly when backpressure saturates."*
-
-### EVAL Q4: Would an unfamiliar engineer on-call at 3 AM understand, debug, and safely modify this code in < 10 minutes?
-- **Weak Answer (Fails Bar)**: *"We built a dynamic metaprogramming decorator registry that auto-wires handlers via reflection."* (Cleverness tax; impossible to grep or trace stack frames under incident stress.)
-- **L6/L7 Google-Way EVAL Answer**: *"Explicit constructor dependency injection, greppable route/event registration in a single 40-line `wiring.ts`, structured error wrapping (`fmt.Errorf('charge invoice %s: %w', id, err)`) carrying trace correlation IDs, and zero metaprogramming magic."*
-
-### EVAL Q5: Is this change decomposed into the smallest atomic, independently shippable and revertable unit?
-- **Weak Answer (Fails Bar)**: *"This 2,400-line PR refactors the logger, upgrades the ORM, changes the DB schema, and adds the new billing endpoint."* (Unreviewable; 1 bug forces reverting 4 unrelated changes.)
-- **L6/L7 Google-Way EVAL Answer**: *"Split into 3 atomic PRs: PR #1 (pure additive DB migration, 80 LOC), PR #2 (isolated billing domain calculator + unit tests, zero prod traffic wired, 220 LOC), PR #3 (HTTP handler behind `enable_v2_billing` flag + integration test, 160 LOC)."*
+1. **`GQ1` — Structural Invariants by Construction**: *Are valid domain states, contracts, and boundary inputs enforced structurally (types, schemas, pure-core separation) so invalid states cannot silently propagate?*
+   - **Probes**: Correctness by construction vs. scattered, fragile `if/null` patchwork.
+2. **`GQ2` — Behavioral & Hostile-Boundary Verification**: *Do automated tests or verification checks assert observable behavior across realistic edge boundaries (empty, max-size, malformed, concurrent, timeout) rather than mocking implementation internals to themselves?*
+   - **Probes**: High-signal defect detection vs. brittle mock-heavy coverage theater.
+3. **`GQ3` — Bounded Resources & Deterministic Cleanup**: *Are memory allocation, concurrency fan-out, I/O handles, and execution timeouts strictly bounded under burst load or slow downstream responses?*
+   - **Probes**: Production resource discipline vs. unbounded OOM/leak traps.
+4. **`GQ4` — 3 AM Readability & Diagnostic Clarity**: *Can an unfamiliar engineer understand control flow, grep wiring, and diagnose a failure from contextual error signals in <10 minutes without deciphering hidden magic?*
+   - **Probes**: Google Readability & maintainability over time vs. cleverness tax.
+5. **`GQ5` — Modular Cohesion & Atomic Revertability**: *Is the deliverable decomposed into small, cohesive, minimally coupled units that can be verified, deployed, and reverted independently?*
+   - **Probes**: Safe delivery velocity vs. monolithic, high-blast-radius entanglement.
 
 ---
 
-## 7. Sign-Off Rubric
+## 7. Five Binary EVAL Scoring Guides (`0` vs. `1` Ranking Rubric)
 
-- **`LGTM`**: Clean Google-readability code, invariants enforced by types, hermetic behavioral tests covering real edge cases, bounded resources/timeouts, atomic reviewable scope.
-- **`LGTM with comments`**: Functionally correct and tested; minor naming clarity, error-context wrapping, or helper extraction nits.
-- **`BLOCKING DISSENT`**: Untested happy-path-only code, race/OOM/timeout leak, brittle mock-heavy tests, premature framework gold-plating, or monolithic unrevertable change.
+Grade each Guiding Question strictly as **`0` (Fails L6/L7 Bar)** or **`1` (Meets L6/L7 Google-Way Bar)**—no partial `0.5` scores.
+
+### `EVAL-1` (scores `GQ1`: Structural Invariants by Construction)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff untrusted inputs are parsed/validated once at the boundary into explicit domain types/schemas, keeping core business logic pure and invariant-safe.
+- **`Score = 0` Example**: *"Raw untyped dictionaries/JSON objects are passed deep into business functions, with each caller checking `if data.get('status')` ad hoc."* (Silent corruption and drift across callers.)
+- **`Score = 1` Example**: *"Boundary parser converts raw input into immutable typed domain states (`Draft | Verified | Executed`) upfront; downstream execution functions accept only `Verified`, making illegal state transitions impossible by construction."*
+
+### `EVAL-2` (scores `GQ2`: Behavioral & Hostile-Boundary Verification)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff executable checks verify public inputs-to-outputs across both core paths and $\ge 4$ hostile edge conditions (empty, boundary limit, invalid/malformed, concurrent/duplicate, upstream failure).
+- **`Score = 0` Example**: *"Unit tests mock every helper class and assert internal methods were called once on a single happy-path fixture."* (Passes green even when real queries, serialization, or concurrency break.)
+- **`Score = 1` Example**: *"Hermetic test suite runs against real in-memory/ephemeral adapters and verifies idempotency on duplicate requests, empty & max+1 boundary inputs, malformed Unicode payloads, and clean timeout cancellation."*
+
+### `EVAL-3` (scores `GQ3`: Bounded Resources & Deterministic Cleanup)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff loops, queues, concurrency workers, payload buffers, and external calls enforce explicit upper bounds, deadlines, and deterministic cleanup (`defer`/`finally`/context cancel).
+- **`Score = 0` Example**: *"Reads the entire input stream into memory and spawns an unbounded async task per item with default infinite HTTP timeouts."* (Guaranteed OOM or hung worker pool on large/slow inputs.)
+- **`Score = 1` Example**: *"Processes items via bounded streaming chunks with fixed worker concurrency (`max=16`), propagated per-operation timeouts, explicit handle closure, and backpressure rejection when capacity saturates."*
+
+### `EVAL-4` (scores `GQ4`: 3 AM Readability & Diagnostic Clarity)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff naming is self-explanatory, dependency wiring is explicit and greppable, and errors preserve causal context (operation, entity identifier, root cause) without leaking secrets.
+- **`Score = 0` Example**: *"Uses dynamic reflection registries, single-letter variables, and bare `catch (e) { return null; }` blocks that swallow failures."* (Impossible to debug during a live incident.)
+- **`Score = 1` Example**: *"Straightforward explicit wiring, clear domain naming, zero swallowed exceptions, and structured contextual errors (`'sync workspace <id> step <stage>: <cause>'`) enabling instant root-cause localization."*
+
+### `EVAL-5` (scores `GQ5`: Modular Cohesion & Atomic Revertability)
+- **Binary Pass Rule (`1` vs. `0`)**: Scores `1` iff concerns (pure logic, storage/network I/O, configuration, presentation) are cleanly separated and changes are scoped into independently testable, safely revertable increments.
+- **`Score = 0` Example**: *"A single 1,800-line change mixes formatting refactors, schema mutations, third-party upgrades, and new user-facing logic in one coupled file."* (Any defect forces reverting everything.)
+- **`Score = 1` Example**: *"Cleanly separates pure domain calculation from thin I/O adapters; ships additive schema preparation, isolated core logic + tests, and feature-flagged entrypoints as independent, instantaneously revertable units."*
+
+### Aggregate Ranking & Subagent Self-Improvement Gate
+- **`5 / 5` (`LGTM`)**: L6/L7 Google-Way bar met—ship immediately with zero extra revision turns.
+- **`4 / 5` (`LGTM with targeted patch`)**: Apply a surgical 1-pass delta edit *only* to the single `0`-scored dimension.
+- **`≤ 3 / 5` (`BLOCKING DISSENT`)**: Mandatory surgical self-improvement loop on all `0`-scored dimensions (max 2 subagent rounds; run real test/lint commands to verify fixes).
