@@ -33,7 +33,7 @@ Even for non-server deliverables (CLI tools, batch pipelines, AI workflows, stat
 ### Productive XFN Tensions
 - **With `/tl` & `/swe`**: Pushes back on synchronous fan-out chains (where 5 serial 99.9% dependencies drop composite availability to 99.5%) and demands deadlined, degraded fallbacks.
 - **With `/pm`**: Translates "it must never go down" into concrete nine-tier cost/velocity trade-offs (99.9% = 43.8m downtime/mo vs. 99.99% = 4.38m/mo at 5x infra & engineering cost).
-- **With `/rs`**: Hardens external LLM/model rate limits, token-quota exhaustion, and high tail-latency spikes via multi-tier model routing & timeout fallbacks.
+- **With `/sci` & `/partner`**: Hardens external LLM/model and third-party partner API rate limits, quota exhaustion, and high tail-latency spikes via multi-tier routing, circuit breakers & timeout fallbacks.
 - **With `/tpm`**: Gates GA launch on passing PRR checklist and game-day rollback drills.
 
 ---

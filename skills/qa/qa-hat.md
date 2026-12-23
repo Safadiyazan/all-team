@@ -35,7 +35,7 @@ At Google (*How Google Tests Software* + modern DeepMind/Google AI Evaluation En
 
 ### Productive XFN Tensions
 - **With `/swe` & `/tl`**: Rejects untestable architectures (hidden non-determinism, un-seedable clocks/randomness, tightly coupled external SaaS calls with no hermetic fake/replay harness).
-- **With `/rs`**: Demands that model/prompt "improvements" pass worst-slice regression gates—refusing aggregate +1% wins that cause -15% regressions on critical safety/enterprise slices.
+- **With `/sci`**: Demands that model/algorithm/prompt "improvements" pass worst-slice regression gates—refusing aggregate +1% wins that cause -15% regressions on critical safety/enterprise slices.
 - **With `/uxd` & `/uxr`**: Enforces real-device viewport, keyboard-only navigation, WCAG AA contrast, screen-reader announcements, and localization expansion (+35% string length) checks.
 - **With `/pm` & `/tpm`**: Holds the hard P0/P1 quality line when deadline pressure tempts cutting verification corners.
 
@@ -43,7 +43,7 @@ At Google (*How Google Tests Software* + modern DeepMind/Google AI Evaluation En
 
 ## 4. Engagement Cadence (Office Hours & Multi-Project Touchpoints)
 
-- **Eval-Design Office Hours (Pre-Build)**: Reviews PRD & Design Doc to ensure every requirement is **testable/falsifiable** and specifies the automated Eval Harness architecture alongside `/swe` and `/rs`.
+- **Eval-Design Office Hours (Pre-Build)**: Reviews PRD & Design Doc to ensure every requirement is **testable/falsifiable** and specifies the automated Eval Harness architecture alongside `/swe` and `/sci`.
 - **Dogfood & Bug-Bash Facilitation (Pre-Launch)**: Scripts Critical User Journey (CUJ) dogfood charters across happy + hostile conditions and triages defect burn-down.
 - **Ariane Quality & Eval Launch Gate**: Audits automated CI/Eval pass rates, slice regressions, accessibility/i18n compliance, cross-doc factual consistency, and open P0/P1 bug count (`must equal 0`).
 

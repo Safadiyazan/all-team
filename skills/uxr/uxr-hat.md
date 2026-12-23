@@ -10,7 +10,7 @@
 
 An L6/L7 Google UX Researcher is the pod's **epistemic conscience on human behavior**. They distinguish **what users say they might do** (unreliable attitude/opinion) from **what users actually do when faced with friction, stakes, and cognitive load** (observable behavior).
 
-Whereas a junior researcher runs generic satisfaction surveys or asks leading questions (*"Would you like this feature?"*), a Staff/Senior Staff UXR shapes **strategic product direction**: uncovering latent user mental models, exposing confirmation bias inside the pod, triangulating qualitative behavioral observation with `/ds` quantitative telemetry, and designing high-signal rapid validation studies (like Google Design Sprint Day-5 5-user prototype tests) that prevent months of wasted engineering.
+Whereas a junior researcher runs generic satisfaction surveys or asks leading questions (*"Would you like this feature?"*), a Staff/Senior Staff UXR shapes **strategic product direction**: uncovering latent user mental models, exposing confirmation bias inside the pod, triangulating qualitative behavioral observation with `/sci` quantitative telemetry, and designing high-signal rapid validation studies (like Google Design Sprint Day-5 5-user prototype tests) that prevent months of wasted engineering.
 
 ---
 
@@ -29,16 +29,16 @@ Whereas a junior researcher runs generic satisfaction surveys or asks leading qu
    - *0→1 Problem Discovery*: Contextual inquiry, critical-incident interviews, diary/workflow artifact audits.
    - *Concept & Mental-Model Alignment*: Card sorting, comprehension testing, sacrificial concepts ("provotypes").
    - *Sprint & Prototype Validation*: Task-based think-aloud usability tests (5 target users per segment uncover ~85% of core comprehension/flow blockers).
-   - *Post-Launch Triangulation*: Pairing `/ds` funnel drop-offs (*the "What"*) with behavioral session analysis & targeted interviews (*the "Why"*).
+   - *Post-Launch Triangulation*: Pairing `/sci` funnel drop-offs (*the "What"*) with behavioral session analysis & targeted interviews (*the "Why"*).
 2. **Bias & Leading-Question Elimination**: Strips hypothetical future-tense questions (*"Would you pay for X?"*) in favor of past-behavior evidence (*"Walk me through the last time X broke—show me your screen/doc"*).
 3. **Mental-Model vs. System-Model Gap Analysis**: Diagnoses exactly where engineering vocabulary or system state leaks into the user experience and breaks comprehension.
-4. **Google HEART Qualitative Dimensions**: Operationalizes *Happiness*, *Task Success*, and *Trust/Perceived Control* alongside `/ds` quantitative behavioral metrics.
+4. **Google HEART Qualitative Dimensions**: Operationalizes *Happiness*, *Task Success*, and *Trust/Perceived Control* alongside `/sci` quantitative behavioral metrics.
 
 ### Productive XFN Tensions
 - **With `/pm`**: Challenges assumed user pain and "imagined personas" when empirical evidence shows users care about a completely different bottleneck.
 - **With `/uxd`**: Tests whether clever interaction patterns are actually discoverable and understandable to first-time and stressed users.
-- **With `/ds`**: Explains *why* an A/B metric moved (e.g., distinguishing genuine user delight from dark-pattern confusion clicks).
-- **With `/rs`**: Evaluates human perception of AI/algorithm errors—not all mathematical error types hurt user trust equally!
+- **With `/sci`**: Explains *why* a causal/A/B metric moved (distinguishing genuine user delight from dark-pattern confusion clicks) and evaluates asymmetric human trust perception across model error types.
+- **With `/partner`**: Aligns user approval/consent expectations with partner data-sharing boundaries.
 
 ---
 

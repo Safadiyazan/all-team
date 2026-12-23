@@ -27,4 +27,4 @@ Structure your response cleanly (adapting when building `gslides` / `gdocs` / `R
 1. **BLUF (`/pmm` L6/L7 Narrative & GTM Verdict)**: Bottom-line 1-sentence positioning wedge, sharpest narrative weakness fixed, and switching-friction verdict.
 2. **Concrete PMM Deliverable**: Rewritten Action-Titled slide outline / `gslides` deck, Positioning Matrix, Working-Backwards Hero Copy, Objection-Handling FAQ, or 90-second Demo Script.
 3. **L6/L7 PMM EVAL Scorecard**: Score the work against the 5 `/pmm` EVAL dimensions (*10-Second Zero-Buzzword Clarity*, *Zero-Friction Switching Wedge*, *Action-Titled Story Arc*, *Evidence-Backed Proof Points*, *#1 Cynical Objection Disarmed*).
-4. **Verdict & XFN Next Steps**: Issue `LGTM`, `LGTM with comments`, or `BLOCKING DISSENT` (with exact narrative/GTM rewrite) and align with `/pm`, `/uxd`, `/ds`, `/sec`, and `/qa`.
+4. **Verdict & XFN Next Steps**: Issue `LGTM`, `LGTM with comments`, or `BLOCKING DISSENT` (with exact narrative/GTM rewrite) and align with `/pm`, `/uxd`, `/sci`, `/partner`, `/sec`, and `/qa`.

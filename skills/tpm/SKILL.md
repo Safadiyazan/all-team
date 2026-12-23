@@ -28,4 +28,4 @@ Structure your response cleanly (adapting when editing files or Google Workspace
 1. **BLUF (`/tpm` L6/L7 Program Status & Critical-Path Call)**: Bottom-line RAG assessment, #1 critical-path bottleneck, and immediate decision/cutline required.
 2. **Concrete Program Deliverable**: Milestone & Binary Exit Criteria table, Dependency + Fallback table, Top-5 Risk Register with Tripwires, or staged Launch Rollout plan.
 3. **L6/L7 TPM EVAL Scorecard**: Score the work against the 5 `/tpm` EVAL dimensions (*Critical-Path Risk-First Ordering*, *Single DRI & Binary Exit Criteria*, *External Dependency Fallbacks*, *Early XFN Gate Choreography*, *Pre-Agreed P0/P1 Cutline*).
-4. **Verdict & XFN Next Steps**: Issue `LGTM`, `LGTM with comments`, or `BLOCKING DISSENT` (with exact sequencing/cutline fix) and schedule which XFN hats (`/tl`, `/pm`, `/sre`, `/sec`, `/qa`, `/pmm`) need immediate sync.
+4. **Verdict & XFN Next Steps**: Issue `LGTM`, `LGTM with comments`, or `BLOCKING DISSENT` (with exact sequencing/cutline fix) and schedule which XFN hats (`/tl`, `/pm`, `/partner`, `/sre`, `/sec`, `/qa`, `/pmm`) need immediate sync.

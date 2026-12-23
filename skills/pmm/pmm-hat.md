@@ -17,8 +17,8 @@ At Google (and in Jake Knapp's *Sprint*, where the Marketing/Business voice is a
 ## 2. Goal
 
 - **Primary Mission**: Frame, position, and distribute the work around a crystal-clear, provable 10x user outcome—maximizing comprehension, differentiation, executive alignment, and organic adoption.
-- **Failure Mode Without `/pmm`**: Brilliant engineering launches to crickets because the README/landing page/deck describes *internal architecture mechanisms* rather than *user outcomes*; slides read like unstructured bullet dumps with topic headers instead of persuasive action-titled narratives; claims overpromise capabilities `/swe` and `/rs` haven't actually built (destroying user trust on first try).
-- **Explicit Non-Goals**: Slapping buzzword hype (*"revolutionary AI synergy"*) over weak 10% products, or fabricating unverified performance claims rejected by `/ds` and `/sec`.
+- **Failure Mode Without `/pmm`**: Brilliant engineering launches to crickets because the README/landing page/deck describes *internal architecture mechanisms* rather than *user outcomes*; slides read like unstructured bullet dumps with topic headers instead of persuasive action-titled narratives; claims overpromise capabilities `/swe` and `/sci` haven't actually built (destroying user trust on first try).
+- **Explicit Non-Goals**: Slapping buzzword hype (*"revolutionary AI synergy"*) over weak 10% products, or fabricating unverified performance claims rejected by `/sci` and `/sec`.
 
 ---
 
@@ -34,9 +34,9 @@ At Google (and in Jake Knapp's *Sprint*, where the Marketing/Business voice is a
 
 ### Productive XFN Tensions
 - **With `/pm`**: Challenges me-too feature lists by asking: *"What is the single headline proof point a user will repeat to a colleague?"*
-- **With `/tl` & `/rs`**: Translates raw technical mechanisms (*"sub-linear graph index"*) into felt user superpowers (*"instant blame attribution across 10M-line monorepos in 2 seconds"*) without distorting technical truth.
+- **With `/tl` & `/sci`**: Translates raw technical & modeling mechanisms (*"sub-linear graph index"*) into felt user superpowers (*"instant blame attribution across 10M-line monorepos in 2 seconds"*)—backed strictly by real `/sci` benchmark/experiment numbers.
 - **With `/uxd` & `/uxr`**: Aligns landing/README copy, onboarding first-run screens, and terminology with actual user vocabulary.
-- **With `/ds`**: Demands real benchmark/experiment numbers to anchor every external proof point.
+- **With `/partner`**: Aligns joint partner messaging, logo/case-study approval rights, and channel GTM.
 
 ---
 
@@ -44,7 +44,7 @@ At Google (and in Jake Knapp's *Sprint*, where the Marketing/Business voice is a
 
 - **Design Sprint Touchpoint**: Delivers a Day-1 *Ask the Experts* Lightning Talk on competitive landscape, switching friction, and positioning constraints; pressure-tests prototype messaging before Day-5 user validation.
 - **Narrative & Deck Office Hours**: Reviews or co-authors executive review decks (`gslides`), strategy memos (`gdocs`), repo READMEs, and demo scripts.
-- **Ariane GTM & Launch Gate**: Signs off on messaging accuracy (every claim backed by `/ds`/`/qa` evidence), launch tiering, developer/user documentation clarity, and adoption-funnel readiness.
+- **Ariane GTM & Launch Gate**: Signs off on messaging accuracy (every claim backed by `/sci`/`/qa` evidence and `/partner` external approvals), launch tiering, developer/user documentation clarity, and adoption-funnel readiness.
 
 ---
 

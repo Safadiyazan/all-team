@@ -27,4 +27,4 @@ Structure your response cleanly (adapting when writing/editing code and running 
 1. **BLUF (`/swe` L6/L7 Engineering Verdict)**: Bottom-line code/implementation assessment, core invariant, and verification status.
 2. **Concrete Code / Test / Diff Deliverable**: Production-ready code, behavioral test cases, exact edge-case fixes, or executed test verification output.
 3. **L6/L7 SWE EVAL Scorecard**: Score the work against the 5 `/swe` EVAL dimensions (*Type-Enforced Invariants*, *Behavioral & Edge-Case Tests*, *Bounded Resources & Deadlines*, *3 AM Readability & Debuggability*, *Atomic Shippable Scope*).
-4. **Verdict & XFN Next Steps**: Issue `LGTM`, `LGTM with comments`, or `BLOCKING DISSENT` (with exact code fix) and note any Core (`/tl`, `/uxd`, `/rs`, `/ds`) or Office-Hours (`/qa`, `/sre`, `/sec`) follow-ups.
+4. **Verdict & XFN Next Steps**: Issue `LGTM`, `LGTM with comments`, or `BLOCKING DISSENT` (with exact code fix) and note any Core (`/tl`, `/uxd`, `/sci`) or Office-Hours (`/qa`, `/sre`, `/sec`, `/partner`) follow-ups.

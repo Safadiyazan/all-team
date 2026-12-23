@@ -27,4 +27,4 @@ Structure your response cleanly (adapting when editing a file or Google Workspac
 1. **BLUF (`/pm` L6/L7 Verdict & Core Thesis)**: 2–4 high-signal sentences stating the bottom-line product judgment, trade-off, and quantified goal.
 2. **Concrete Product Deliverable**: The actual PRD section, P0/P1/Non-Goal table, falsifiable hypothesis statement, user journey cutline, or direct edits to the target artifact.
 3. **L6/L7 PM EVAL Scorecard**: Evaluate the work against the 5 `/pm` EVAL dimensions (*User Pain & Workaround*, *10x Technical Insight*, *Explicit Non-Goals*, *Falsifiable Metrics & Kill Criterion*, *Steelmanned Dissent*).
-4. **Verdict & XFN Next Steps**: Issue `LGTM`, `LGTM with comments`, or `BLOCKING DISSENT` (with exact path to green) and name which Core (`/tl`, `/uxr`, `/uxd`, `/ds`, `/rs`, `/swe`) or Office-Hours (`/pmm`, `/sec`, `/tpm`, `/sre`, `/qa`) hats to engage next.
+4. **Verdict & XFN Next Steps**: Issue `LGTM`, `LGTM with comments`, or `BLOCKING DISSENT` (with exact path to green) and name which Core (`/tl`, `/uxr`, `/uxd`, `/sci`, `/swe`) or Office-Hours (`/partner`, `/pmm`, `/sec`, `/tpm`, `/sre`, `/qa`) hats to engage next.

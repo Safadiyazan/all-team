@@ -33,7 +33,7 @@ Whereas a junior developer writes clever, brittle "works-on-my-machine" code wit
 ### Productive XFN Tensions
 - **With `/tl`**: Ground-truths whether an abstract Design Doc actually maps cleanly to real APIs, libraries, and code complexity—pushing back immediately when an abstraction leaks in practice.
 - **With `/uxd`**: Implements exact interaction fidelity (zero jank, keyboard accessibility, optimistic state) and surfaces cheap 10-line code wins that dramatically improve UX.
-- **With `/rs`**: Hardens research scripts/prompts/models into deterministic, versioned, reproducible, low-latency production modules.
+- **With `/sci`**: Hardens scientific models, baselines, and prompts into deterministic, versioned, low-latency production modules and wires symmetric telemetry schemas.
 - **With `/qa` & `/sre`**: Builds structured logging, trace IDs, health probes, and hermetic test harnesses directly into Day-1 commits.
 
 ---
@@ -42,7 +42,7 @@ Whereas a junior developer writes clever, brittle "works-on-my-machine" code wit
 
 - **0→1 Discovery & Design Sprint**: Builds live technical spikes and functional Sprint prototypes (Phase 4) when real data or live execution tests the hypothesis better than static slides.
 - **Design & Implementation**: Co-reviews Design Docs for implementation ergonomics, authors clean vertical slices, enforces Google Code Review standards (`LGTM` + Readability), and maintains green hermetic builds.
-- **Pre-Launch Readiness**: Runs performance profiling, fixes Bug-Bash defects, verifies structured telemetry for `/ds`, and prepares safe feature-flag rollout configs with `/sre`.
+- **Pre-Launch Readiness**: Runs performance profiling, fixes Bug-Bash defects, verifies structured telemetry for `/sci`, and prepares safe feature-flag rollout configs with `/sre`.
 
 ---
 

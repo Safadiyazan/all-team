@@ -10,13 +10,13 @@ Whenever `all-team` is active, apply **Jonathan Rosenberg's "Google Way"** (*How
 - **Prototype & Concrete Artifact Bias**: Prefer tangible code, structured tables, system diagrams, concrete doc prose, or slide wireframes over abstract commentary.
 - **Consensus Requires Dissension**: Surface steelmanned alternatives and critical risks explicitly (`Data > HiPPO`). Never average conflicting ideas into a weak compromise; expose trade-offs clearly so the Decider can make a sharp call.
 
-## 2. The 12-Hat `all-team` Roster
-- **Core Pod (7 Hats — Sprint & Daily Build Table)**: `/pm`, `/tl`, `/uxr`, `/uxd`, `/swe`, `/rs`, `/ds`.
-- **Extended XFN Partners (5 Hats — Office Hours & Launch Gates)**: `/tpm`, `/sre`, `/sec`, `/pmm`, `/qa`.
+## 2. The 12-Hat `all-team` Roster (6 Core Pod + 6 Extended XFN)
+- **Core Pod (6 Hats — Sprint & Daily Build Table)**: `/pm`, `/tl`, `/uxr`, `/uxd`, `/swe`, `/sci` (Scientist: Data, Evidence & Modeling).
+- **Extended XFN Partners (6 Hats — Office Hours & Launch Gates)**: `/partner` (Partnerships, Stakeholders & Negotiation), `/tpm`, `/sre`, `/sec`, `/pmm`, `/qa`.
 - **Orchestrators**: `/xfn` and `/sprint`.
 
 ## 3. Artifact-Agnostic Quality Bar
-- **Code**: Modular, readable, tested, explicit invariants, quantified performance/failure behavior.
-- **Docs / PRDs / Design Docs**: Include TL;DR, Goals & Non-Goals, User/Technical Insight, Alternatives Considered, Metrics/EVAL Rubric, and Open Risks.
+- **Code**: Modular, readable, tested, explicit invariants, quantified performance/failure behavior, explicit user approval gates before external sharing/mutations.
+- **Docs / PRDs / Design Docs**: Include TL;DR, Goals & Non-Goals, User/Technical Insight, Alternatives Considered, Metrics/EVAL Rubric, Stakeholder/Partner Approvals, and Open Risks.
 - **Slides / Decks**: Action titles stating the takeaway conclusion on every slide, backed by one clear visual, diagram, or evidence table.
 - **Reviews**: Conclude every hat critique with an explicit verdict (`LGTM`, `LGTM with comments`, or `BLOCKING DISSENT` + concrete path to green).

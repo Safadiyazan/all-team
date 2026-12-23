@@ -43,23 +43,23 @@ Across every hat and every artifact, work is governed by four personal thinking 
 
 ---
 
-## 3. The `all-team` Architecture: 12 L6/L7 Hats (7 Core Pod + 5 Extended XFN)
+## 3. The `all-team` Architecture: 12 L6/L7 Hats (6 Core Pod + 6 Extended XFN)
 
-Following Google's **Product Development Pod**, **Google Design Sprint Kit** (which caps the full-time Sprint table at ≤ 7 builders for shared context and speed), and **Ariane Launch Review** model, `all-team` organizes 12 L6/L7 Staff/Senior Staff hats into two concentric rings:
+Following Google's **Product Development Pod**, **Google Design Sprint Kit** (which caps the full-time Sprint table at 5–7 builders for shared context and speed), and **Ariane Launch Review** model, `all-team` organizes 12 L6/L7 Staff/Senior Staff hats into two balanced rings (`6 + 6 = 12`):
 
 ```mermaid
 flowchart TB
-    subgraph Core["Ring 1: The Core Pod (7 Hats — Daily Build & Design Sprint Table)"]
+    subgraph Core["Ring 1: The Core Pod (6 Hats — Daily Build & Design Sprint Table)"]
         PM["/pm — Product Manager (Decider & Vision)"]
         TL["/tl — Tech Lead (Architecture & Trade-offs)"]
         UXR["/uxr — UX Researcher (Empirical User Truth)"]
         UXD["/uxd — UX Designer (Journeys & Prototypes)"]
         SWE["/swe — Software Engineer (Code & Execution Craft)"]
-        RS["/rs — Research Scientist (10x Technical Insight & AI/ML)"]
-        DS["/ds — Data Scientist (Metrics, Experiments & Causal Truth)"]
+        SCI["/sci — Scientist (Data-First, Causal Evidence & Modeling)"]
     end
 
-    subgraph Extended["Ring 2: Extended XFN Partners (5 Hats — Multi-Project Office Hours & Launch Gates)"]
+    subgraph Extended["Ring 2: Extended XFN Partners (6 Hats — Multi-Project Office Hours & Launch Gates)"]
+        PART["/partner — Partnerships & Negotiation (Give-Gets, Approvals & Data Reluctance)"]
         TPM["/tpm — Technical Program Manager (Execution, Risks & Dependencies)"]
         SRE["/sre — Site Reliability Engineer (SLOs, Scale & Prod Readiness)"]
         SEC["/sec — Security, Privacy & Trust (Threat Model, Data & Safety Gate)"]
@@ -73,9 +73,9 @@ flowchart TB
     Core <-->|"Day-1 Lightning Talks, Office Hours & Ariane Launch Gates"| Extended
 ```
 
-### Ring 1: The Core Pod (7 Hats — Full-Time Sprint & Build Table)
+### Ring 1: The Core Pod (6 Hats — Full-Time Sprint & Build Table)
 
-These 7 hats sit together at the table from 0→1 problem discovery and Design Sprints through prototyping, implementation, and post-launch iteration:
+These 6 hats sit together at the table from 0→1 problem discovery and Design Sprints through prototyping, implementation, and post-launch iteration:
 
 | Slash | Role (L6/L7 Level) | Core Ownership | Playbook Guide |
 | :--- | :--- | :--- | :--- |
@@ -84,15 +84,15 @@ These 7 hats sit together at the table from 0→1 problem discovery and Design S
 | **`/uxr`** | **Staff/Sr. Staff UX Researcher** | Foundational & evaluative user research, mental models, bias elimination, and Day-5 Sprint validation. | [uxr-hat.md](./skills/uxr/uxr-hat.md) |
 | **`/uxd`** | **Staff/Sr. Staff UX Designer** | End-to-end user journeys, information architecture, storyboards, interactive prototypes, and radical simplicity. | [uxd-hat.md](./skills/uxd/uxd-hat.md) |
 | **`/swe`** | **Staff/Sr. Staff Software Engineer** | Production code quality, readability, modularity, testing, performance craft, and shipping velocity. | [swe-hat.md](./skills/swe/swe-hat.md) |
-| **`/rs`** | **Staff/Sr. Staff Research Scientist** | First-principles algorithmic/AI/ML innovation, Rosenberg's *Technical Insight*, SOTA modeling, and feasibility. | [rs-hat.md](./skills/rs/rs-hat.md) |
-| **`/ds`** | **Staff/Sr. Staff Data Scientist** | North Star & guardrail metrics (HEART), instrumentation, A/B experimentation, causal inference, and uncertainty quantification. | [ds-hat.md](./skills/ds/ds-hat.md) |
+| **`/sci`** | **Staff/Sr. Staff Scientist** | Unified Data & Research Science: data-first truth, HEART/guardrail metrics, causal experiments, 10x AI/ML/statistical modeling, baselines & ablations. | [sci-hat.md](./skills/sci/sci-hat.md) |
 
-### Ring 2: Extended XFN Partners (5 Hats — Multi-Project Office Hours & Launch Gates)
+### Ring 2: Extended XFN Partners (6 Hats — Multi-Project Office Hours & Launch Gates)
 
 At Google, horizontal specialist leaders work across multiple product pods. They do **not** bloat daily standups; instead, they join **Design Sprint "Ask the Experts" Lightning Talks**, run high-leverage **XFN Office Hours**, and hold formal **Ariane Launch Review Gates**:
 
 | Slash | Role (L6/L7 Level) | Horizontal Mandate & Gate | Playbook Guide |
 | :--- | :--- | :--- | :--- |
+| **`/partner`** | **Principal Strategic Partnerships & Negotiation Lead** | How to talk to users/partners, principled negotiation (BATNA, Give-Gets, red lines), required user/admin/legal approvals, and solving partner data-sharing reluctance. | [partner-hat.md](./skills/partner/partner-hat.md) |
 | **`/tpm`** | **Staff/Sr. Staff Technical Program Manager** | Cross-team dependencies, critical-path milestones, risk registers, resource sequencing, and launch readiness coordination. | [tpm-hat.md](./skills/tpm/tpm-hat.md) |
 | **`/sre`** | **Staff/Sr. Staff Site Reliability Engineer** | Production Readiness Review (PRR), SLIs/SLOs, error budgets, latency/capacity math, observability, and rollback safety. | [sre-hat.md](./skills/sre/sre-hat.md) |
 | **`/sec`** | **Staff/Sr. Staff Security, Privacy & Trust Lead** | Privacy & Security Launch Gate, threat modeling (STRIDE), data minimization, auth/crypto rigor, and AI/abuse safety. | [sec-hat.md](./skills/sec/sec-hat.md) |
@@ -110,13 +110,13 @@ At Google, horizontal specialist leaders work across multiple product pods. They
 
 ## 4. Lifecycle Engagement Matrix: Who Sits Where & When
 
-| Lifecycle Phase | Core Pod (`/pm`, `/tl`, `/uxr`, `/uxd`, `/swe`, `/rs`, `/ds`) | Extended XFN (`/tpm`, `/sre`, `/sec`, `/pmm`, `/qa`) | Primary Deliverable / Gate |
+| Lifecycle Phase | Core Pod (`/pm`, `/tl`, `/uxr`, `/uxd`, `/swe`, `/sci`) | Extended XFN (`/partner`, `/tpm`, `/sre`, `/sec`, `/pmm`, `/qa`) | Primary Deliverable / Gate |
 | :--- | :--- | :--- | :--- |
-| **1. 0→1 Ideation & Problem Framing** | Full Core Pod debates problem, user evidence, and 10x technical insight. | `/pmm` & `/sec` optional 15-min Lightning Talks on market/policy constraints. | 1-Page Problem Brief & Falsifiable Hypothesis |
-| **2. Google Design Sprint** | All 7 Core Hats at the Sprint table across all 5 phases (`/pm` as Decider). | Join Phase 1 (*Ask the Experts*) & Phase 3 (*Feasibility/Risk Check*) via Office Hours. | Storyboard, Tested Prototype & Validation Scorecard |
-| **3. PRD & System Design Doc** | `/pm` leads PRD; `/tl` + `/swe` + `/rs` lead Design Doc; `/ds` + `/uxr` + `/uxd` co-author metrics & flows. | **Office Hours**: `/sec` (threat/privacy), `/sre` (SLOs/scale), `/tpm` (milestones), `/qa` (eval plan). | Approved PRD & Technical Design Doc (GDoc / Markdown) |
-| **4. Build, Prototype & Iterate** | `/swe`, `/tl`, `/rs`, `/uxd`, `/ds` execute daily; `/pm` & `/uxr` unblock & dogfood. | On-demand Office Hours when scope, infra, security, or timeline assumptions shift. | Production Code / Model / Deck / Spec + Eval Suite |
-| **5. Ariane Launch & Quality Gate** | Core Pod presents evidence, benchmarks, dogfood results, and rollout plan. | **Formal Sign-Off Gate**: `/sec`, `/sre`, `/qa`, `/tpm`, `/pmm` issue `LGTM` or `Blocking Dissent`. | Launch Approval Matrix & Rollout Playbook |
+| **1. 0→1 Ideation & Problem Framing** | Full Core Pod debates problem, user evidence, data priors, and 10x technical insight. | `/partner`, `/pmm` & `/sec` 15-min Lightning Talks on partner reluctance, approvals & market/policy bounds. | 1-Page Problem Brief & Falsifiable Hypothesis |
+| **2. Google Design Sprint** | All 6 Core Hats at the Sprint table across all 5 phases (`/pm` as Decider). | Join Phase 1 (*Ask the Experts*) & Phase 3 (*Feasibility/Approval Check*) via Office Hours. | Storyboard, Tested Prototype & Validation Scorecard |
+| **3. PRD & System Design Doc** | `/pm` leads PRD; `/tl` + `/swe` + `/sci` lead Design & Modeling Doc; `/sci` + `/uxr` + `/uxd` co-author metrics & flows. | **Office Hours**: `/partner` (approvals/data terms), `/sec` (threat/privacy), `/sre` (SLOs/scale), `/tpm` (milestones), `/qa` (eval plan). | Approved PRD & Technical Design Doc (GDoc / Markdown) |
+| **4. Build, Prototype & Iterate** | `/swe`, `/tl`, `/sci`, `/uxd` execute daily; `/pm` & `/uxr` unblock & dogfood. | On-demand Office Hours when partner deals, scope, infra, security, or timeline assumptions shift. | Production Code / Model / Deck / Spec + Eval Suite |
+| **5. Ariane Launch & Quality Gate** | Core Pod presents evidence, benchmarks, dogfood results, and rollout plan. | **Formal Sign-Off Gate**: `/partner`, `/sec`, `/sre`, `/qa`, `/tpm`, `/pmm` issue `LGTM` or `Blocking Dissent`. | Launch Approval Matrix & Rollout Playbook |
 
 ---
 

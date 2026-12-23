@@ -27,4 +27,4 @@ Structure your response cleanly (adapting when editing files or Google Workspace
 1. **BLUF (`/uxr` L6/L7 Behavioral Insight)**: Bottom-line empirical assessment, sharpest mental-model gap, and primary user-trust risk.
 2. **Concrete UXR Deliverable**: Fact-vs-Assumption table, non-leading task validation protocol, Rainbow Sheet rubric, mental-model mapping, or direct artifact edits.
 3. **L6/L7 UXR EVAL Scorecard**: Score the work against the 5 `/uxr` EVAL dimensions (*Facts vs. Assumptions*, *Mental-Model Alignment*, *5-Day Behavioral Falsification*, *High-Risk Edge Segments*, *Asymmetric Trust Impact*).
-4. **Verdict & XFN Next Steps**: Issue `LGTM`, `LGTM with comments`, or `BLOCKING DISSENT` (with exact validation/redesign fix) and identify partner hats (`/uxd`, `/pm`, `/ds`, `/qa`, `/sec`) to engage next.
+4. **Verdict & XFN Next Steps**: Issue `LGTM`, `LGTM with comments`, or `BLOCKING DISSENT` (with exact validation/redesign fix) and identify partner hats (`/uxd`, `/pm`, `/sci`, `/partner`, `/qa`, `/sec`) to engage next.

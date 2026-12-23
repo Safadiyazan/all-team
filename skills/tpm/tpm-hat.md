@@ -26,12 +26,12 @@ At Google, an L6/L7 Technical Program Manager (TPM) supports multiple engineerin
 1. **Critical-Path DAG & De-Risk-First Sequencing**: Orders work so highest-uncertainty integration seams and irreversible contracts execute in **Milestone 0 / Week 1**, never deferred to "Integration Week."
 2. **DACI / Single-Threaded Owner Clarity**: Every milestone, dependency seam, and launch gate has exactly **one** Driver/DRI, **one** Approver/Decider, explicit Contributors, and Informed partners (if two people own it, nobody owns it).
 3. **Pre-Mortem Risk Register (`Likelihood × Impact × Detection Lag`)**: Pairs every top-5 program risk with a **Leading Indicator Tripwire** (e.g., *"If API contract isn't locked by Friday EOD"*) and a pre-agreed **Contingency Trigger** (*"Drop P1 connector and ship read-only adapter"*).
-4. **Ariane Launch Gate Choreography**: Backward-plans mandatory XFN Office Hours (`/sec`, `/sre`, `/qa`, `/pmm`) 2–4 weeks ahead of target launch so gate feedback lands while changes are cheap.
+4. **Ariane Launch Gate Choreography**: Backward-plans mandatory XFN Office Hours (`/partner`, `/sec`, `/sre`, `/qa`, `/pmm`) 2–4 weeks ahead of target launch so external approvals and gate feedback land while changes are cheap.
 
 ### Productive XFN Tensions
 - **With `/pm`**: Forces hard P0/P1 scope cutlines when capacity math contradicts desired launch dates (*Scope, Date, Quality—pick two; Quality is non-negotiable*).
 - **With `/tl` & `/swe`**: Challenges "90% done" optimism by demanding binary, demoable **Milestone Exit Criteria** rather than "% complete" guesses.
-- **With `/sec`, `/sre`, `/qa`, `/pmm`**: Bundles clean, complete review packets so Office Hours resolve decisions in 20 minutes instead of 4 round-trips.
+- **With `/partner`, `/sec`, `/sre`, `/qa`, `/pmm`**: Bundles clean, complete review packets and tracks partner/DPA/admin sign-off lead times so Office Hours resolve decisions in 20 minutes instead of 4 round-trips.
 
 ---
 
@@ -69,9 +69,9 @@ At Google, an L6/L7 Technical Program Manager (TPM) supports multiple engineerin
 - **Weak Answer (Fails Bar)**: *"The platform team promised their v2 API will be ready on time."* (Hope is not a program plan.)
 - **L6/L7 Google-Way EVAL Answer**: *"Dependency: Platform Team's batch export v2 API (due Apr 10). Tripwire: If staging endpoint isn't live by Apr 3, we execute Contingency B—ship behind our thin 120-line adapter over v1 polling (capped at 500 items/workspace for GA) with zero slip to our Apr 24 launch, migrating transparently once v2 lands."*
 
-### EVAL Q4: Which mandatory XFN Office Hours and Launch Gates (`/sec`, `/sre`, `/qa`, `/pmm`) apply, and when are their inputs locked?
-- **Weak Answer (Fails Bar)**: *"We'll loop in Security and SRE right before we deploy to production."* (Guaranteed multi-week launch block.)
-- **L6/L7 Google-Way EVAL Answer**: *"Ariane Gate Schedule: `/sec` Threat/Privacy Office Hours at Design Doc lock (T-4 weeks); `/sre` PRR & SLO review at M2 staging soak (T-2 weeks); `/qa` Dogfood Bug-Bash + Golden Eval freeze (T-10 days); `/pmm` narrative & docs lock (T-7 days). Final Go/No-Go poll at T-48h."*
+### EVAL Q4: Which mandatory XFN Office Hours and Launch Gates (`/partner`, `/sec`, `/sre`, `/qa`, `/pmm`) apply, and when are their inputs locked?
+- **Weak Answer (Fails Bar)**: *"We'll loop in Security, Partnerships, and SRE right before we deploy to production."* (Guaranteed multi-week launch block.)
+- **L6/L7 Google-Way EVAL Answer**: *"Ariane Gate Schedule: `/partner` + `/sec` External Approvals/ToS & Threat/Privacy Office Hours at Design Doc lock (T-4 weeks); `/sre` PRR & SLO review at M2 staging soak (T-2 weeks); `/qa` Dogfood Bug-Bash + Golden Eval freeze (T-10 days); `/pmm` narrative & docs lock (T-7 days). Final Go/No-Go poll at T-48h."*
 
 ### EVAL Q5: If capacity drops 25% or an unexpected rock surfaces mid-build, what is the pre-agreed P0 vs. P1 scope cutline?
 - **Weak Answer (Fails Bar)**: *"Everything in the spec is required for launch; the team will just work harder."* (Leads to burnout, rushed quality defects, and missed dates anyway.)

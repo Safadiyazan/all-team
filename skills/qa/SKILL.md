@@ -29,4 +29,4 @@ Structure your response cleanly (adapting when writing/running test suites or au
 1. **BLUF (`/qa` L6/L7 Quality & Eval Gate Verdict)**: Bottom-line Go/No-Go readiness, open `P0 / P1 / P2` defect tally, and worst-performing edge/accessibility slice.
 2. **Concrete QA & Eval Deliverable**: Runnable test/eval harness code & execution results, Hostile Edge-Case Matrix, Binary Calibrated Eval Rubric, or Cross-Artifact Reconciliation table.
 3. **L6/L7 QA EVAL Scorecard**: Score the work against the 5 `/qa` EVAL dimensions (*1-Command Automated Regression Proof*, *Hostile Boundary/Concurrency/i18n Matrix*, *Calibrated Binary Eval Rubric*, *Cross-Artifact Factual Reconciliation*, *Zero P0/P1 & Slice Go/No-Go Bar*).
-4. **Verdict & XFN Next Steps**: Issue `LGTM`, `LGTM with comments`, or `BLOCKING DISSENT` (listing exact P0/P1 blockers and reproduction steps) and coordinate fixes with `/swe`, `/rs`, `/uxd`, `/ds`, and `/tpm`.
+4. **Verdict & XFN Next Steps**: Issue `LGTM`, `LGTM with comments`, or `BLOCKING DISSENT` (listing exact P0/P1 blockers and reproduction steps) and coordinate fixes with `/swe`, `/sci`, `/uxd`, and `/tpm`.

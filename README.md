@@ -1,6 +1,6 @@
 # `all-team` — The Google-Way L6/L7 XFN Playbook & Skill Suite
 
-**`all-team`** is my cross-project **thinking constitution, XFN product/engineering playbook, and portable Antigravity skill plugin**. It codifies **Jonathan Rosenberg's "Google Way"** (*How Google Works*) and brings **12 L6/L7 Staff/Senior Staff Googler hats**—organized into a **7-hat Core Sprint/Build Pod** and **5 Extended Office-Hours & Launch-Gate Specialists**—to any project and any deliverable medium (Code/GitHub, Google Docs, Google Slides, Google Sheets, Prototypes, or Research).
+**`all-team`** is my cross-project **thinking constitution, XFN product/engineering playbook, and portable Antigravity skill plugin**. It codifies **Jonathan Rosenberg's "Google Way"** (*How Google Works*) and brings **12 L6/L7 Staff/Senior Staff Googler hats**—organized into a **6-hat Core Sprint/Build Pod** and **6 Extended Office-Hours & Launch-Gate Specialists**—to any project and any deliverable medium (Code/GitHub, Google Docs, Google Slides, Google Sheets, Prototypes, Deals/Partnerships, or Research).
 
 - **Master Playbook**: [PLAYBOOK.md](./PLAYBOOK.md)
 - **Always-On Workspace / Plugin Rules**: [AGENTS.md](./AGENTS.md) · [rules/AGENTS.md](./rules/AGENTS.md)
@@ -26,11 +26,11 @@
 
 ---
 
-## 2. The 12 Hats (`7 Core Pod + 5 Extended XFN Office Hours`)
+## 2. The 12 Hats (`6 Core Pod + 6 Extended XFN Office Hours`)
 
-Modeled on Google's **Product Pod**, **Google Design Sprint Kit** (≤ 7 full-time Sprint participants for shared context and velocity), and **Ariane Launch Review** gates:
+Modeled on Google's **Product Pod**, **Google Design Sprint Kit** (5–7 full-time Sprint participants for shared context and velocity), and **Ariane Launch Review** gates:
 
-### Ring 1: The Core Pod (7 Hats — Design Sprint & Daily Build Table)
+### Ring 1: The Core Pod (6 Hats — Design Sprint & Daily Build Table)
 
 | Command | L6/L7 Googler Role | What They Bring to the Table | Hat Playbook | Skill |
 | :--- | :--- | :--- | :--- | :--- |
@@ -39,13 +39,13 @@ Modeled on Google's **Product Pod**, **Google Design Sprint Kit** (≤ 7 full-ti
 | **`/uxr`** | **UX Researcher** | Empirical behavioral truth vs. assumptions, mental-model alignment, non-leading 5-user Sprint validation. | [uxr-hat.md](./skills/uxr/uxr-hat.md) | [SKILL.md](./skills/uxr/SKILL.md) |
 | **`/uxd`** | **UX Designer** | Critical User Journeys (CUJs), radical simplicity, storyboards, complete state matrices, interactive prototypes. | [uxd-hat.md](./skills/uxd/uxd-hat.md) | [SKILL.md](./skills/uxd/SKILL.md) |
 | **`/swe`** | **Software Engineer** | Google-readability code, type-enforced invariants, hermetic behavioral tests, bounded resources, atomic PRs. | [swe-hat.md](./skills/swe/swe-hat.md) | [SKILL.md](./skills/swe/SKILL.md) |
-| **`/rs`** | **Research Scientist** | First-principles AI/ML & algorithmic breakthroughs, baseline ladders, leakage-free ablations, uncertainty calibration. | [rs-hat.md](./skills/rs/rs-hat.md) | [SKILL.md](./skills/rs/SKILL.md) |
-| **`/ds`** | **Data Scientist** | HEART / North Star + Guardrail metrics, symmetric counterfactual logging, powered A/B & causal inference. | [ds-hat.md](./skills/ds/ds-hat.md) | [SKILL.md](./skills/ds/SKILL.md) |
+| **`/sci`** | **Scientist (Data, Evidence & Modeling)** | Unified Data & Research Science: data-first truth, HEART/guardrail metrics, causal experiments, 10x AI/ML/statistical modeling, baselines & ablations. | [sci-hat.md](./skills/sci/sci-hat.md) | [SKILL.md](./skills/sci/SKILL.md) |
 
-### Ring 2: Extended XFN Partners (5 Hats — Multi-Project Office Hours & Launch Gates)
+### Ring 2: Extended XFN Partners (6 Hats — Multi-Project Office Hours & Launch Gates)
 
 | Command | L6/L7 Googler Role | Office-Hours & Ariane Gate Mandate | Hat Playbook | Skill |
 | :--- | :--- | :--- | :--- | :--- |
+| **`/partner`** | **Strategic Partnerships & Negotiation Lead** | How to talk to users/partners, negotiation (BATNA, Give-Gets, red lines), required user/admin/legal approvals, solving partner data-sharing reluctance. | [partner-hat.md](./skills/partner/partner-hat.md) | [SKILL.md](./skills/partner/SKILL.md) |
 | **`/tpm`** | **Technical Program Manager** | Critical-path DAG, single DRIs, binary exit criteria, RAID risk tripwires, P0/P1 cutlines, launch choreography. | [tpm-hat.md](./skills/tpm/tpm-hat.md) | [SKILL.md](./skills/tpm/SKILL.md) |
 | **`/sre`** | **Site Reliability Engineer** | Production Readiness Review (PRR), right-sized SLIs/SLOs & Error Budgets, retry-storm defense, <2-min rollback. | [sre-hat.md](./skills/sre/sre-hat.md) | [SKILL.md](./skills/sre/SKILL.md) |
 | **`/sec`** | **Security, Privacy & Trust Lead** | STRIDE threat modeling, structural tenant AuthZ, Privacy-by-Design, prompt-injection & abuse containment. | [sec-hat.md](./skills/sec/sec-hat.md) | [SKILL.md](./skills/sec/SKILL.md) |
@@ -56,7 +56,7 @@ Modeled on Google's **Product Pod**, **Google Design Sprint Kit** (≤ 7 full-ti
 
 | Command | Orchestrator Role | Modes & Workflow | Playbook | Skill |
 | :--- | :--- | :--- | :--- | :--- |
-| **`/xfn`** | **XFN Council & Launch Chair** | `core` (7-hat pod), `office-hours` (Ring-2 consult), `dissent` (red-team), `launch` (12-hat Ariane Go/No-Go matrix). | [xfn-playbook.md](./skills/xfn/xfn-playbook.md) | [SKILL.md](./skills/xfn/SKILL.md) |
+| **`/xfn`** | **XFN Council & Launch Chair** | `core` (6-hat pod), `office-hours` (Ring-2 consult), `dissent` (red-team), `launch` (12-hat Ariane Go/No-Go matrix). | [xfn-playbook.md](./skills/xfn/xfn-playbook.md) | [SKILL.md](./skills/xfn/SKILL.md) |
 | **`/sprint`** | **Google Design Sprint Master** | 5-Phase GV / Google Design Sprint (*Understand → Sketch → Decide → Prototype → Validate*) with Core Pod + Expert Lightning Talks. | [sprint-playbook.md](./skills/sprint/sprint-playbook.md) | [SKILL.md](./skills/sprint/SKILL.md) |
 
 ---
@@ -66,9 +66,10 @@ Modeled on Google's **Product Pod**, **Google Design Sprint Kit** (≤ 7 full-ti
 ```text
 /pm Draft a Google-Way PRD (in Markdown or Google Docs) for [idea] with explicit Non-Goals and kill criteria.
 /tl Review this repo's architecture and write a Design Doc with back-of-the-envelope latency/cost math and 2 alternatives.
-/rs Audit our RAG/agent pipeline—propose a Level-1 baseline ladder and ablation plan to cut latency 3x.
+/sci Audit our RAG/modeling pipeline and experiment metrics—propose a Level-1 baseline ladder, ablation plan, and causal guardrails.
+/partner Prep our design-partner outreach & negotiation: map Give-Gets, user/CISO approvals required, and a fallback if they refuse to share raw data.
 /pmm Turn this technical spec into a 10-slide Action-Titled executive Google Slides deck.
-/xfn office-hours sec sre qa Stress-test our pre-launch PR and threat model before GA.
+/xfn office-hours partner sec sre qa Stress-test our external integration, approvals, and pre-launch PR before GA.
 /xfn launch Run a full 12-hat Ariane Launch Review on this deliverable and output the Go/No-Go matrix.
 /sprint Run a 5-phase Google Design Sprint on [problem] and build an interactive prototype in Phase 4.
 ```
@@ -134,18 +135,18 @@ all-team/
 ├── rules/
 │   └── AGENTS.md             # Plugin-scoped rule loaded when installed as an Antigravity plugin
 └── skills/                   # 12 L6/L7 Role Hats + 2 Multi-Hat Orchestrators
-    ├── pm/      (pm-hat.md, SKILL.md)
-    ├── tl/      (tl-hat.md, SKILL.md)
-    ├── uxr/     (uxr-hat.md, SKILL.md)
-    ├── uxd/     (uxd-hat.md, SKILL.md)
-    ├── swe/     (swe-hat.md, SKILL.md)
-    ├── rs/      (rs-hat.md, SKILL.md)
-    ├── ds/      (ds-hat.md, SKILL.md)
-    ├── tpm/     (tpm-hat.md, SKILL.md)
-    ├── sre/     (sre-hat.md, SKILL.md)
-    ├── sec/     (sec-hat.md, SKILL.md)
-    ├── pmm/     (pmm-hat.md, SKILL.md)
-    ├── qa/      (qa-hat.md, SKILL.md)
-    ├── xfn/     (xfn-playbook.md, SKILL.md)
-    └── sprint/  (sprint-playbook.md, SKILL.md)
+    ├── pm/       (pm-hat.md, SKILL.md)
+    ├── tl/       (tl-hat.md, SKILL.md)
+    ├── uxr/      (uxr-hat.md, SKILL.md)
+    ├── uxd/      (uxd-hat.md, SKILL.md)
+    ├── swe/      (swe-hat.md, SKILL.md)
+    ├── sci/      (sci-hat.md, SKILL.md)
+    ├── partner/  (partner-hat.md, SKILL.md)
+    ├── tpm/      (tpm-hat.md, SKILL.md)
+    ├── sre/      (sre-hat.md, SKILL.md)
+    ├── sec/      (sec-hat.md, SKILL.md)
+    ├── pmm/      (pmm-hat.md, SKILL.md)
+    ├── qa/       (qa-hat.md, SKILL.md)
+    ├── xfn/      (xfn-playbook.md, SKILL.md)
+    └── sprint/   (sprint-playbook.md, SKILL.md)
 ```

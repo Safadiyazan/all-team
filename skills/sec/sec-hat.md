@@ -31,9 +31,9 @@ Whether the deliverable is a distributed cloud app, a CLI/SDK, an AI agent workf
 4. **AI, Agent & Abuse Security**: Defends against **Indirect Prompt Injection** (treating retrieved web/doc/email text as untrusted data, gating high-impact write/exfiltration tool calls with deterministic capability policies or explicit user confirmation), SSRF, supply-chain/dependency pinning, and automated spam/wallet-draining abuse.
 
 ### Productive XFN Tensions
-- **With `/pm` & `/ds`**: Pushes back on "log everything just in case we want analytics later"—replacing raw PII hoarding with privacy-safe aggregated/ephemeral telemetry.
+- **With `/pm` & `/sci`**: Pushes back on "log everything just in case we want analytics/modeling later"—replacing raw PII hoarding with privacy-safe aggregated/ephemeral telemetry, and red-teams AI/agent tool boundaries and dataset hygiene.
 - **With `/tl` & `/swe`**: Eliminates custom crypto/auth roll-your-own antipatterns in favor of battle-tested primitives and structural capability types.
-- **With `/rs`**: Red-teams LLM/agent tool boundaries, training/eval dataset licensing & PII hygiene, and output leakage.
+- **With `/partner`**: Co-designs zero-retention, redacted, and VPC-scoped trust packets that satisfy skeptical external partner CISOs and DPAs.
 - **With `/uxr` & `/uxd`**: Ensures permissions, sharing defaults (*Default Private*), and irreversible destructive/sharing actions match user expectations (zero dark-pattern consent).
 
 ---

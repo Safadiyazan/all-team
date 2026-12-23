@@ -2,10 +2,10 @@
 name: xfn
 description: >-
   Convene multiple L6/L7 Google hats from all-team (/xfn) for Cross-Functional
-  (XFN) ideation, Core Pod roundtables, Extended XFN Office Hours (/tpm, /sre,
-  /sec, /pmm, /qa), Red-Team Dissent stress-tests, or full 12-Hat Ariane Launch
-  & Artifact Reviews across code, Google Docs, Google Slides, Google Sheets, or
-  prototypes.
+  (XFN) ideation, Core Pod roundtables (/pm, /tl, /uxr, /uxd, /swe, /sci),
+  Extended XFN Office Hours (/partner, /tpm, /sre, /sec, /pmm, /qa), Red-Team
+  Dissent stress-tests, or full 12-Hat Ariane Launch & Artifact Reviews across
+  code, Google Docs, Google Slides, Google Sheets, deals, or prototypes.
 ---
 
 # `/xfn` — Multi-Hat XFN Council, Office Hours & Ariane Review Skill
@@ -14,16 +14,16 @@ Orchestrate a high-signal Google Cross-Functional (XFN) table across the **12 L6
 
 ## Step 1: Load Playbook & Relevant Hats
 1. Read [xfn-playbook.md](xfn-playbook.md) and select the active mode based on the user's request:
-   - **`core`** (7 Core Pod Hats: `/pm`, `/tl`, `/uxr`, `/uxd`, `/swe`, `/rs`, `/ds`)
-   - **`office-hours`** (`/pm` + `/tl` + relevant Ring-2 hats: `/tpm`, `/sre`, `/sec`, `/pmm`, `/qa`)
+   - **`core`** (6 Core Pod Hats: `/pm`, `/tl`, `/uxr`, `/uxd`, `/swe`, `/sci`)
+   - **`office-hours`** (`/pm` + `/tl` + relevant Ring-2 hats: `/partner`, `/tpm`, `/sre`, `/sec`, `/pmm`, `/qa`)
    - **`dissent`** (3–6 sharpest adversarial hats for red-teaming)
    - **`launch` / `all`** (All 12 `all-team` hats for full Ariane sign-off)
-   - Or the **exact subset of hats** named by the user (e.g., `/xfn pm tl uxd sec`).
+   - Or the **exact subset of hats** named by the user (e.g., `/xfn pm partner sec sci`).
 2. Read the `<role>-hat.md` playbook (`../<role>/<role>-hat.md`) for each participating hat (for large 12-hat reviews across big codebases/docs, you may optionally delegate parallel domain audits to `research` or `self` subagents with `Workspace: "inherit"`).
 
 ## Step 2: Execute Dissent-First Multi-Hat Protocol
-1. **No Redundant Echoes**: Each hat contributes *only* its distinct L6/L7 insight, blind-spot catch, or quantified constraint—zero generic agreement filler.
-2. **Expose & Resolve Real Collisions**: Explicitly highlight where two hats collide (e.g., `/pm` velocity vs. `/sec` data minimization; `/rs` model depth vs. `/sre` P99 latency budget) and synthesize an architectural/UX unlock that satisfies the hard invariants without mushy compromise.
+1. **No Redundant Echoes**: Each hat contributes *only* its distinct L6/L7 insight, blind-spot catch, approval/reluctance warning, or quantified constraint—zero generic agreement filler.
+2. **Expose & Resolve Real Collisions**: Explicitly highlight where hats collide (e.g., `/pm` velocity vs. `/partner` partner data reluctance & admin approval lead times; `/sci` model depth vs. `/sre` P99 latency budget) and synthesize an architectural/UX/deal unlock that satisfies hard invariants without mushy compromise.
 3. **Artifact-First Delivery**: Whenever a target artifact exists or is requested (code, `gdocs`, `gslides`, `gsheets`, Markdown spec), produce or apply the concrete upgraded artifact alongside the XFN synthesis.
 
 ## Step 3: Required Output Format

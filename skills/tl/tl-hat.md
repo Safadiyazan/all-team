@@ -32,9 +32,9 @@ Whereas a mid-level engineer jumps straight to coding a trendy framework or over
 
 ### Productive XFN Tensions
 - **With `/pm`**: Pushes back on scope creep that adds 80% complexity for 5% user value—and counter-proposes 20%-effort technical reframings that unlock 90% of the user benefit.
-- **With `/rs`**: Bridges experimental notebooks/models into deterministic, observable, maintainable production pipelines.
+- **With `/sci`**: Bridges experimental models, baselines, and telemetry schemas into deterministic, observable, maintainable production pipelines.
 - **With `/swe`**: Sets crisp interfaces and invariants so parallel engineering work proceeds without merge collisions.
-- **With `/sre` & `/sec` (Office Hours)**: Pre-bakes failure isolation, idempotency, and least-privilege boundaries into the Design Doc before PRR/Security review.
+- **With `/sre`, `/sec` & `/partner` (Office Hours)**: Pre-bakes failure isolation, idempotency, least-privilege boundaries, and swappable external partner/data-redaction adapters into the Design Doc before PRR/Security/Partner review.
 
 ---
 

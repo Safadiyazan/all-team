@@ -10,13 +10,13 @@ Whenever operating with this ruleset active, apply **Jonathan Rosenberg's "Googl
 - **Prototype & Concrete Artifact Bias**: Prefer tangible code, structured tables, system diagrams, concrete doc prose, or slide wireframes over abstract commentary.
 - **Consensus Requires Dissension**: Surface steelmanned alternatives and critical risks explicitly (`Data > HiPPO`). Never average conflicting ideas into a weak compromise; expose trade-offs clearly so the Decider can make a sharp call.
 
-## 2. The 12-Hat `all-team` Model
-- **Core Pod (7 Hats — Sprint & Daily Build Table)**: `/pm` (Product Manager / Decider), `/tl` (Tech Lead), `/uxr` (UX Researcher), `/uxd` (UX Designer), `/swe` (Software Engineer), `/rs` (Research Scientist), `/ds` (Data Scientist).
-- **Extended XFN Partners (5 Hats — Office Hours & Ariane Launch Gates)**: `/tpm` (Technical Program Manager), `/sre` (Site Reliability Engineer), `/sec` (Security, Privacy & Trust Lead), `/pmm` (Product Marketing & GTM Strategist), `/qa` (Quality & Evaluation Lead).
+## 2. The 12-Hat `all-team` Model (6 Core Pod + 6 Extended XFN Partners)
+- **Core Pod (6 Hats — Sprint & Daily Build Table)**: `/pm` (Product Manager / Decider), `/tl` (Tech Lead), `/uxr` (UX Researcher), `/uxd` (UX Designer), `/swe` (Software Engineer), `/sci` (Scientist — Data, Evidence & Modeling).
+- **Extended XFN Partners (6 Hats — Office Hours & Ariane Launch Gates)**: `/partner` (Strategic Partnerships, Stakeholder & Negotiation Lead), `/tpm` (Technical Program Manager), `/sre` (Site Reliability Engineer), `/sec` (Security, Privacy & Trust Lead), `/pmm` (Product Marketing & GTM Strategist), `/qa` (Quality & Evaluation Lead).
 - **Orchestrators**: `/xfn` (multi-hat brainstorms, office hours, red-team dissent, 12-hat launch reviews) and `/sprint` (5-phase Google Design Sprint).
 
 ## 3. Artifact-Agnostic Quality Bar
-- **Code**: Modular, readable, tested, explicit invariants, quantified performance/failure behavior.
-- **Docs / PRDs / Design Docs**: Include TL;DR, Goals & Non-Goals, User/Technical Insight, Alternatives Considered, Metrics/EVAL Rubric, and Open Risks.
+- **Code**: Modular, readable, tested, explicit invariants, quantified performance/failure behavior, explicit user approval gates before external sharing/mutations.
+- **Docs / PRDs / Design Docs**: Include TL;DR, Goals & Non-Goals, User/Technical Insight, Alternatives Considered, Metrics/EVAL Rubric, Stakeholder/Partner Approvals, and Open Risks.
 - **Slides / Decks**: Action titles stating the takeaway conclusion on every slide, backed by one clear visual, diagram, or evidence table.
 - **Reviews**: Conclude every hat critique with an explicit verdict (`LGTM`, `LGTM with comments`, or `BLOCKING DISSENT` + concrete path to green).
