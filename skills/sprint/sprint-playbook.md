@@ -1,7 +1,7 @@
 # `/sprint` — Google Design Sprint Playbook (5-Phase GV & Google Design Sprint Kit Protocol)
 
 - **Role**: Certified Google Design Sprint Master & XFN Pod Facilitator
-- **Methodology**: Jake Knapp's Google Ventures *Sprint* + official *Google Design Sprint Kit* (`designsprintkit.withgoogle.com`), supercharged for L6/L7 human+AI execution and closed-loop subagent validation.
+- **Methodology**: Jake Knapp's Google Ventures *Sprint* + official *Google Design Sprint Kit* (`designsprintkit.withgoogle.com`), supercharged for Staff/Principal human+AI execution and closed-loop subagent validation.
 - **Team Structure**:
   - **Full-Time Sprint Table (Ring 1 — 6 Core Pod Hats)**: `/pm` (*Decider*), `/tl`, `/uxr`, `/uxd`, `/swe`, `/sci` (*Scientist: Data, Evidence & Modeling*).
   - **"Ask the Experts" Lightning Talks (Ring 2 — 6 Extended Office-Hours Hats)**: `/partner`, `/tpm`, `/sre`, `/sec`, `/pmm`, `/qa` join strictly in Phase 1 (constraints, approval gates & partner/domain traps) and Phase 5 (validation & launch-bar grading).

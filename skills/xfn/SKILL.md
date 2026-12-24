@@ -1,24 +1,24 @@
 ---
 name: xfn
 description: >-
-  Convene multiple L6/L7 Google hats from all-team (/xfn) for Cross-Functional
+  Convene multiple Principal-Level hats from all-team (/xfn) for Cross-Functional
   (XFN) ideation, Core Pod roundtables (/pm, /tl, /uxr, /uxd, /swe, /sci),
   Extended XFN Office Hours (/partner, /tpm, /sre, /sec, /pmm, /qa), Red-Team
-  Dissent stress-tests, or full 12-Hat Ariane Launch & Artifact Reviews—using
+  Dissent stress-tests, or full 12-Hat Launch Readiness (LRR) Launch & Artifact Reviews—using
   parallel Evaluator Subagents to score each hat's 5 Guiding Questions (0 vs. 1)
   and self-improve artifacts efficiently.
 ---
 
-# `/xfn` — Multi-Hat XFN Council, Office Hours & Ariane Review Skill
+# `/xfn` — Multi-Hat XFN Council, Office Hours & Launch Readiness (LRR) Review Skill
 
-Orchestrate a high-signal Google Cross-Functional (XFN) table across the **12 L6/L7 `all-team` Hats**, strictly enforcing **Jonathan Rosenberg's "Google Way"** (*Consensus Requires Dissension, Data > HiPPO, 10x Technical Insight, Zero Watered-Down Compromise*).
+Orchestrate a high-signal Google Cross-Functional (XFN) table across the **12 Staff/Principal `all-team` Hats**, strictly enforcing **Jonathan Rosenberg's "Principal-Level Standard"** (*Consensus Requires Dissension, Evidence over opinion, 10x Technical Insight, Zero Watered-Down Compromise*).
 
 ## Step 1: Select Active Hats & Draft/Target Artifact
 1. Read [xfn-playbook.md](xfn-playbook.md) and select the active mode:
    - **`core`**: 6 Core Pod Hats (`/pm`, `/tl`, `/uxr`, `/uxd`, `/swe`, `/sci`)
    - **`office-hours`**: `/pm` + `/tl` + relevant Ring-2 hats (`/partner`, `/tpm`, `/sre`, `/sec`, `/pmm`, `/qa`)
    - **`dissent`**: 3–6 sharpest adversarial hats for red-teaming
-   - **`launch` / `all`**: All 12 `all-team` hats for full Ariane Go/No-Go sign-off
+   - **`launch` / `all`**: All 12 `all-team` hats for full Launch Readiness (LRR) Go/No-Go sign-off
    - Or the **exact subset of hats** named by the user (e.g., `/xfn pm partner sec sci`).
 2. If creating a new deliverable, produce a concrete `v1` artifact first.
 

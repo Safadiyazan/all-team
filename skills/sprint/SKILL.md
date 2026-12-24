@@ -11,7 +11,7 @@ description: >-
 
 # `/sprint` — Google Design Sprint Facilitator Skill
 
-Facilitate a high-velocity **5-Phase Google Design Sprint** (*Understand → Sketch → Decide → Prototype → Validate & Self-Improve*) grounded in **Jonathan Rosenberg's "Google Way"** and the *Google Design Sprint Kit*.
+Facilitate a high-velocity **5-Phase Google Design Sprint** (*Understand → Sketch → Decide → Prototype → Validate & Self-Improve*) grounded in **Jonathan Rosenberg's "Principal-Level Standard"** and the *Google Design Sprint Kit*.
 
 ## Step 1: Load Sprint Playbook & Choose Cadence
 1. Read [sprint-playbook.md](sprint-playbook.md) and reference relevant `<role>-hat.md` playbooks in `../<role>/<role>-hat.md`.

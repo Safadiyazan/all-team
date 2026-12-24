@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deterministic verification suite for the all-team L6/L7 Google-Way Playbook.
+"""Deterministic verification suite for the all-team Staff / Principal Playbook.
 
 Verifies:
 1. Valid JSON manifests (plugin.json, .agents/skills.json).

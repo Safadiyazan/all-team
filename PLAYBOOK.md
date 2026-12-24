@@ -1,17 +1,17 @@
-# The `all-team` Playbook: Thinking, Building & Delivering the Google Way
+# The `all-team` Playbook: Thinking, Building & Delivering Staff / Principal best practices
 
 > *"In an era when everything is speeding up, the best way to succeed is to attract smart-creative people and give them an environment where they can thrive at scale."*
 > — **Eric Schmidt & Jonathan Rosenberg**, *How Google Works*
 
-This repository is the foundational **thinking constitution, XFN operating system, and L6/L7 quality bar** for all my projects—regardless of domain or deliverable medium (production code, system architecture, Google Docs PRDs/Design Docs, Google Slides executive decks, Google Sheets quantitative models, or research papers).
+This repository is the foundational **thinking constitution, XFN operating system, and Staff/Principal quality bar** for all my projects—regardless of domain or deliverable medium (production code, system architecture, Google Docs PRDs/Design Docs, Google Slides executive decks, Google Sheets quantitative models, or research papers).
 
 ---
 
-## 1. Core Philosophy: Jonathan Rosenberg's "Google Way"
+## 1. Core Philosophy: Jonathan Rosenberg's "Principal-Level Standard"
 
 Every decision, brainstorm, design sprint, and review in `all-team` operates on eight non-negotiable pillars derived from Jonathan Rosenberg's Google product philosophy (*How Google Works*):
 
-1. **Act as "Smart Creatives" (Knights, Not Pawns)**
+1. **Act as "High-Agency Practitioners" (Knights, Not Pawns)**
    Combine deep technical literacy, sharp business/product judgment, and relentless user empathy. Never act as a passive order-taker. Every role challenges bad premises, proposes better mechanisms, and owns end-to-end outcomes.
 2. **Anchor on a Technical Insight**
    Great products and artifacts are never built on wishful marketing slogans—they are built on a **non-obvious technical, algorithmic, or architectural insight** that unlocks radical simplicity, speed, or capability for the user.
@@ -19,7 +19,7 @@ Every decision, brainstorm, design sprint, and review in `all-team` operates on 
    Solve an acute, empirically verified user problem better than anyone else. When user value, speed, and trust are uncompromising, adoption and business leverage follow naturally.
 4. **Think 10x, Not 10%**
    A 10% goal forces incremental tweaking within existing assumptions; a 10x goal forces a first-principles rethink of the entire problem space. Even when scoping an MVP, design it as step one toward a 10x architecture.
-5. **Data Beats HiPPOs (Highest Paid Person's Opinion)**
+5. **Data Beats highest-paid opinions (Highest Paid Person's Opinion)**
    *"Start the conversation with data."* Intuition generates hypotheses, never verdicts. Claims require telemetry, user evidence, back-of-the-envelope math, or benchmark numbers.
 6. **Consensus Requires Dissension (Never Watered-Down Compromise)**
    At Google, "consensus" does **not** mean polite agreement or averaging everyone's opinions into mush. Every hat is obligated to voice sharp, evidence-backed dissent before a decision is made. Once all trade-offs are on the table, the Decider makes a crisp call—and everyone executes with full conviction (*disagree and commit*).
@@ -37,15 +37,15 @@ Across every hat and every artifact, work is governed by four personal thinking 
 | Law | Rule in Practice | Anti-Pattern Rejected |
 | :--- | :--- | :--- |
 | **1. BLUF & Zero-Fluff Signal** | Lead with the Bottom-Line Up Front: conclusion, trade-offs, and numbers in the first paragraph. Every sentence must carry information density. | Throat-clearing intros, corporate buzzwords, vague adjectives (*"seamless, robust, innovative"* without metrics). |
-| **2. Falsifiable Hypotheses & EVAL-First** | Define the hypothesis (`If we do X for Y, metric Z moves by Δ because W`), explicit failure/kill criteria, and the L6/L7 EVAL rubric **before** building. | Building first and inventing success criteria afterward; unfalsifiable goals. |
+| **2. Falsifiable Hypotheses & EVAL-First** | Define the hypothesis (`If we do X for Y, metric Z moves by Δ because W`), explicit failure/kill criteria, and the Staff/Principal EVAL rubric **before** building. | Building first and inventing success criteria afterward; unfalsifiable goals. |
 | **3. Prototype & Concrete Artifact Bias** | Show, don't lecture. Replace abstract debate with runnable code, concrete tables, system diagrams, exact GDoc prose, or GSlides slide-by-slide wireframes. | Multi-page theoretical hand-waving with no tangible draft, schema, or prototype. |
 | **4. Rigorous Dissent Over Polite Harmony** | Steelman competing options and surface fatal flaws early. Every hat must name what could break, fail, or mislead. | Rubber-stamping ("LGTM!") without testing edge cases, incentives, or hidden assumptions. |
 
 ---
 
-## 3. The `all-team` Architecture: 12 L6/L7 Hats (6 Core Pod + 6 Extended XFN)
+## 3. The `all-team` Architecture: 12 Staff/Principal Hats (6 Core Pod + 6 Extended XFN)
 
-Following Google's **Product Development Pod**, **Google Design Sprint Kit** (which caps the full-time Sprint table at 5–7 builders for shared context and speed), and **Ariane Launch Review** model, `all-team` organizes 12 L6/L7 Staff/Senior Staff hats into two balanced rings (`6 + 6 = 12`):
+Following Google's **Product Development Pod**, **Google Design Sprint Kit** (which caps the full-time Sprint table at 5–7 builders for shared context and speed), and **Launch Readiness (LRR) Launch Review** model, `all-team` organizes 12 Staff / Principal hats into two balanced rings (`6 + 6 = 12`):
 
 ```mermaid
 flowchart TB
@@ -70,14 +70,14 @@ flowchart TB
     Orchestrators["Orchestrators: /xfn (Multi-Hat Reviews & Office Hours) & /sprint (5-Phase Google Design Sprint)"]
     Orchestrators --> Core
     Orchestrators --> Extended
-    Core <-->|"Day-1 Lightning Talks, Office Hours & Ariane Launch Gates"| Extended
+    Core <-->|"Day-1 Lightning Talks, Office Hours & Launch Readiness Reviews (LRR)"| Extended
 ```
 
 ### Ring 1: The Core Pod (6 Hats — Full-Time Sprint & Build Table)
 
 These 6 hats sit together at the table from 0→1 problem discovery and Design Sprints through prototyping, implementation, and post-launch iteration:
 
-| Slash | Role (L6/L7 Level) | Core Ownership | Playbook Guide |
+| Slash | Role (Staff/Principal Level) | Core Ownership | Playbook Guide |
 | :--- | :--- | :--- | :--- |
 | **`/pm`** | **Staff/Sr. Staff Product Manager** | *The Decider*. Problem framing, user value, 10x product strategy, prioritization, PRDs, and kill criteria. | [pm-hat.md](./skills/pm/pm-hat.md) |
 | **`/tl`** | **Staff/Sr. Staff Tech Lead** | System architecture, Design Docs, build-vs-buy, technical debt vs. velocity trade-offs, and API boundaries. | [tl-hat.md](./skills/tl/tl-hat.md) |
@@ -88,9 +88,9 @@ These 6 hats sit together at the table from 0→1 problem discovery and Design S
 
 ### Ring 2: Extended XFN Partners (6 Hats — Multi-Project Office Hours & Launch Gates)
 
-At Google, horizontal specialist leaders work across multiple product pods. They do **not** bloat daily standups; instead, they join **Design Sprint "Ask the Experts" Lightning Talks**, run high-leverage **XFN Office Hours**, and hold formal **Ariane Launch Review Gates**:
+At Google, horizontal specialist leaders work across multiple product pods. They do **not** bloat daily standups; instead, they join **Design Sprint "Ask the Experts" Lightning Talks**, run high-leverage **XFN Office Hours**, and hold formal **Launch Readiness (LRR) Launch Review Gates**:
 
-| Slash | Role (L6/L7 Level) | Horizontal Mandate & Gate | Playbook Guide |
+| Slash | Role (Staff/Principal Level) | Horizontal Mandate & Gate | Playbook Guide |
 | :--- | :--- | :--- | :--- |
 | **`/partner`** | **Principal Strategic Partnerships & Negotiation Lead** | How to talk to users/partners, principled negotiation (BATNA, Give-Gets, red lines), required user/admin/legal approvals, and solving partner data-sharing reluctance. | [partner-hat.md](./skills/partner/partner-hat.md) |
 | **`/tpm`** | **Staff/Sr. Staff Technical Program Manager** | Cross-team dependencies, critical-path milestones, risk registers, resource sequencing, and launch readiness coordination. | [tpm-hat.md](./skills/tpm/tpm-hat.md) |
@@ -103,7 +103,7 @@ At Google, horizontal specialist leaders work across multiple product pods. They
 
 | Slash | Facilitator Skill | When to Invoke | Playbook Guide |
 | :--- | :--- | :--- | :--- |
-| **`/xfn`** | **XFN Council & Office Hours Facilitator** | Run multi-hat sessions: *Core Pod Brainstorm*, *Targeted Office Hours*, *Red-Team Dissent*, or *12-Hat Ariane Launch Review*. | [xfn-playbook.md](./skills/xfn/xfn-playbook.md) |
+| **`/xfn`** | **XFN Council & Office Hours Facilitator** | Run multi-hat sessions: *Core Pod Brainstorm*, *Targeted Office Hours*, *Red-Team Dissent*, or *12-Hat Launch Readiness (LRR) Launch Review*. | [xfn-playbook.md](./skills/xfn/xfn-playbook.md) |
 | **`/sprint`** | **Google Design Sprint Master** | Run a structured 5-phase Google Design Sprint (*Understand → Sketch → Decide → Prototype → Validate*) with Core Pod + Expert Lightning Talks. | [sprint-playbook.md](./skills/sprint/sprint-playbook.md) |
 
 ---
@@ -116,7 +116,7 @@ At Google, horizontal specialist leaders work across multiple product pods. They
 | **2. Google Design Sprint** | All 6 Core Hats at the Sprint table across all 5 phases (`/pm` as Decider). | Join Phase 1 (*Ask the Experts*) & Phase 3 (*Feasibility/Approval Check*) via Office Hours. | Storyboard, Tested Prototype & Validation Scorecard |
 | **3. PRD & System Design Doc** | `/pm` leads PRD; `/tl` + `/swe` + `/sci` lead Design & Modeling Doc; `/sci` + `/uxr` + `/uxd` co-author metrics & flows. | **Office Hours**: `/partner` (approvals/data terms), `/sec` (threat/privacy), `/sre` (SLOs/scale), `/tpm` (milestones), `/qa` (eval plan). | Approved PRD & Technical Design Doc (GDoc / Markdown) |
 | **4. Build, Prototype & Iterate** | `/swe`, `/tl`, `/sci`, `/uxd` execute daily; `/pm` & `/uxr` unblock & dogfood. | On-demand Office Hours when partner deals, scope, infra, security, or timeline assumptions shift. | Production Code / Model / Deck / Spec + Eval Suite |
-| **5. Ariane Launch & Quality Gate** | Core Pod presents evidence, benchmarks, dogfood results, and rollout plan. | **Formal Sign-Off Gate**: `/partner`, `/sec`, `/sre`, `/qa`, `/tpm`, `/pmm` issue `LGTM` or `Blocking Dissent`. | Launch Approval Matrix & Rollout Playbook |
+| **5. Launch Readiness (LRR) Launch & Quality Gate** | Core Pod presents evidence, benchmarks, dogfood results, and rollout plan. | **Formal Sign-Off Gate**: `/partner`, `/sec`, `/sre`, `/qa`, `/tpm`, `/pmm` issue `LGTM` or `Blocking Dissent`. | Launch Approval Matrix & Rollout Playbook |
 
 ---
 
@@ -166,8 +166,8 @@ flowchart LR
 
 ## 7. The Google XFN Verdict Protocol
 
-Every hat review maps its binary `0–5` subagent evaluation score directly to an unambiguous L6/L7 verdict:
+Every hat review maps its binary `0–5` subagent evaluation score directly to an unambiguous Staff/Principal verdict:
 
-- **`LGTM` (`5 / 5`)**: Meets the L6/L7 Google-Way bar across all 5 dimensions. Ready to ship or advance.
+- **`LGTM` (`5 / 5`)**: Meets the Principal-level bar across all 5 dimensions. Ready to ship or advance.
 - **`LGTM with comments / targeted patch` (`4 / 5`)**: Core thesis and structure sound; 1 non-fatal gap resolved via surgical delta patch or tracked follow-up.
 - **`BLOCKING DISSENT (Needs Resolution)` (`≤ 3 / 5`)**: Identifies concrete, high-severity structural flaws accompanied by a **concrete path to green** via the surgical delta self-improvement loop.

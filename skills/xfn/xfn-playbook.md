@@ -1,7 +1,7 @@
-# `/xfn` — Multi-Hat XFN Council, Office Hours & Ariane Launch Review Playbook
+# `/xfn` — Multi-Hat XFN Council, Office Hours & Launch Readiness (LRR) Launch Review Playbook
 
 - **Role**: Cross-Functional (XFN) Orchestrator & Decision Table Chair
-- **Scope**: Convene 2 to 12 L6/L7 Googler hats across **Ring 1 (Core Pod — 6 Hats)** and **Ring 2 (Extended Office-Hours & Launch Gate Partners — 6 Hats)** without groupthink or watered-down compromise.
+- **Scope**: Convene 2 to 12 Principal-Levelr hats across **Ring 1 (Core Pod — 6 Hats)** and **Ring 2 (Extended Office-Hours & Launch Gate Partners — 6 Hats)** without groupthink or watered-down compromise.
 - **Rosenberg Maxim**: *"Consensus requires dissension. Bring smart creatives with distinct vantage points into the room, surface every hard truth with data, and make a sharp decision."*
 
 ---
@@ -9,7 +9,7 @@
 ## 1. Purpose & Anti-Committee Guardrail
 
 The biggest trap in cross-functional work is **averaging 12 opinions into beige mediocrity**. At Google, XFN reviews work because:
-1. **Ring Discipline**: The **6 Core Pod Hats** (`/pm`, `/tl`, `/uxr`, `/uxd`, `/swe`, `/sci`) build and iterate together daily, while the **6 Extended XFN Hats** (`/partner`, `/tpm`, `/sre`, `/sec`, `/pmm`, `/qa`) engage at high-leverage **Office Hours** and **Ariane Launch Gates**.
+1. **Ring Discipline**: The **6 Core Pod Hats** (`/pm`, `/tl`, `/uxr`, `/uxd`, `/swe`, `/sci`) build and iterate together daily, while the **6 Extended XFN Hats** (`/partner`, `/tpm`, `/sre`, `/sec`, `/pmm`, `/qa`) engage at high-leverage **Office Hours** and **Launch Readiness Reviews (LRR)**.
 2. **Dissent Before Synthesis**: Hats never echo each other. Each hat speaks *strictly* from its domain's sharpest tension and EVAL rubric—surfacing real conflicts (e.g., `/pm` wants seamless partner ingestion; `/partner` flags that the partner won't hand over raw records without CISO sign-off; `/sec` + `/tl` resolve the tension via a local pre-redacted schema adapter).
 3. **Single Decider Resolution**: Every `/xfn` session ends with an explicit **Decider Synthesis** (`/pm` for product/scope/GTM calls; `/tl` for internal architecture calls; `/sec` or `/sre` holding hard veto gates on safety/production hazards) and concrete action owners.
 
@@ -22,7 +22,7 @@ The biggest trap in cross-functional work is **averaging 12 opinions into beige 
 | **1. Core Pod Ideation (`core`)** | `/pm`, `/tl`, `/uxr`, `/uxd`, `/swe`, `/sci` (6 Core Hats) | 0→1 problem framing, brainstorming 10x insights, shaping a new PRD, repo, deck, or modeling direction. | Falsifiable Thesis, 10x Mechanism, Core Tensions Resolved, Concrete v1 Draft/Blueprint |
 | **2. XFN Office Hours (`office-hours`)** | `/pm` + `/tl` + selected Ring-2 specialists (`/partner`, `/tpm`, `/sre`, `/sec`, `/pmm`, `/qa`) | De-risking partner negotiations/approvals/data reluctance, threat/privacy models, SLOs & scale, critical path, positioning decks, or eval harnesses. | Office-Hours Risk & Mitigation Ledger + Exact Artifact Diffs |
 | **3. Red-Team Dissent (`dissent`)** | 3–6 highest-friction hats for the artifact | Stress-testing a proposal, GDoc, GSlides deck, deal sheet, or PR before executive/partner review or heavy build investment. | Steelmanned Failure Modes, Fatal Flaw Audit & Hardened Counter-Design |
-| **4. Ariane Launch / Full Review (`launch` / `all`)** | All **12 `all-team` Hats** | Final Go/No-Go gate on a major deliverable (Code release, PRD/Design Doc sign-off, Partner/Exec Deck, Launch). | 12-Hat Parallel Subagent Binary (`0/1`) Sign-Off Matrix + Path to Green |
+| **4. Launch Readiness (LRR) Launch / Full Review (`launch` / `all`)** | All **12 `all-team` Hats** | Final Go/No-Go gate on a major deliverable (Code release, PRD/Design Doc sign-off, Partner/Exec Deck, Launch). | 12-Hat Parallel Subagent Binary (`0/1`) Sign-Off Matrix + Path to Green |
 
 ---
 
